@@ -89,6 +89,30 @@ footer{background:var(--parchment); color:var(--muted2); margin-top:2rem; border
   .obj-header h1{font-size:1.7rem;}
   .footer-grid{grid-template-columns:1fr; gap:1.8rem;}
 }
+/* ---- XRF section ---- */
+.xrf-table{width:100%; border-collapse:collapse; font-size:.85rem; margin:1rem 0 .4rem;}
+.xrf-table th{background:var(--parchment2); color:var(--muted2); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; text-align:left; padding:.5rem .7rem; border-bottom:2px solid var(--border);}
+.xrf-table td{padding:.45rem .7rem; border-bottom:1px solid var(--border2); color:var(--ink);}
+.xrf-table tr:nth-child(even) td{background:var(--parchment);}
+.xrf-table .num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.xrf-cap{font-size:.78rem !important; color:var(--muted) !important; font-style:italic;}
+.xrf-note{border-left:3px solid var(--gold); background:var(--parchment); padding:.8rem 1rem; margin:1rem 0; font-size:.88rem; color:var(--muted2);}
+.section > h3{font-size:1.12rem; margin:1.8rem 0 .5rem;}
+.xrf-actions{display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0;}
+.xrf-btn{display:inline-block; font-size:.84rem; font-weight:500; padding:.5rem 1rem; border:1px solid var(--border); background:var(--parchment); color:var(--muted2);}
+.xrf-btn:hover{border-color:var(--gold); color:var(--ink); text-decoration:none;}
+.xrf-btn.primary{background:var(--ink); color:var(--stone); border-color:var(--ink);}
+.xrf-scroll{overflow-x:auto; margin:1rem 0 .4rem;}
+.xrf-scroll .xrf-table{margin:0;}
+.xrf-table th.assess, .xrf-table td.assess{font-size:.8rem; color:var(--muted2);}
+.xrf-elements td:first-child{white-space:nowrap;}
+/* let the main column shrink on narrow screens so that wide tables scroll inside themselves instead of widening the page */
+.layout-grid > main{min-width:0;}
+/* three protocols: two side by side, the third centred below at the same width */
+.figure-row.protocols img{aspect-ratio:1/1; object-fit:contain; object-position:center top; background:#fff;}
+.figure-row.protocols figure:last-child{grid-column:1 / -1; width:calc(50% - .5rem); justify-self:center;}
+@media (max-width:860px){ .figure-row.protocols figure:last-child{grid-column:auto; width:auto;} }
+html{scroll-padding-top:72px;}
 </style>
 </head>
 <body>
@@ -116,6 +140,7 @@ footer{background:var(--parchment); color:var(--muted2); margin-top:2rem; border
     <span class="tag">Striped Loop Handles</span>
     <span class="tag">Guangxu Reign Mark</span>
     <span class="tag">Qing Dynasty</span>
+    <span class="tag">pXRF Analysed</span>
   </div>
 </div>
 
@@ -157,12 +182,99 @@ footer{background:var(--parchment); color:var(--muted2); margin-top:2rem; border
       </div>
     </section>
 
+    <section class="section" id="xrf">
+      <h2 class="section-title">X-Ray Fluorescence Analysis (pXRF, 2026)</h2>
+      <p>Three zones of the vase &mdash; the white glaze, the blue of the six-character reign mark and the green enamel &mdash; were measured non-destructively by X-ray fluorescence, 50 s each, <em>in situ</em> with a portable three-beam analyser (Olympus, serial no. 940487, Geochem 3-Beam Extra mode; Sample ID 8 on all three protocols; the blue and green zones on 15 December 2026). The readings are compared with reference porcelains attributed by the owner to the Qing imperial period: a Qianlong jug, a Qianlong lid, a Daoguang vase and three further blue-decoration measurements. Only the evidence that bears on the attribution is given here; the complete study by Professor Nona Dronova is set out in the <a href="ro-qing-094-xrf-study.html">research article</a>.</p>
+
+      <div class="xrf-scroll">
+      <table class="xrf-table xrf-elements">
+        <thead><tr><th>Element</th><th class="num">White glaze (ID 8)</th><th class="num">Blue mark (ID 8)</th><th class="num">Green enamel (ID 8)</th><th class="assess">What it shows</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Co</strong>, ppm</td><td class="num"><strong>42 &plusmn; 29</strong></td><td class="num"><strong>3,295 &plusmn; 64</strong></td><td class="num"><strong>659 &plusmn; 31</strong></td><td class="assess">Cobalt blue of the reign mark (&times;78 against the white glaze)</td></tr>
+          <tr><td><strong>Pb</strong>, ppm</td><td class="num"><strong>105 &plusmn; 5</strong></td><td class="num"><strong>199 &plusmn; 6</strong></td><td class="num"><strong>31,060 &plusmn; 350</strong></td><td class="assess">Lead concentrated in the green enamel (&times;296)</td></tr>
+          <tr><td><strong>Cu</strong>, ppm</td><td class="num"><strong>86 &plusmn; 11</strong></td><td class="num"><strong>79 &plusmn; 11</strong></td><td class="num"><strong>3,869 &plusmn; 65</strong></td><td class="assess">Copper green: rises together with lead (&times;45)</td></tr>
+          <tr><td>As, ppm</td><td class="num">32 &plusmn; 5</td><td class="num">174 &plusmn; 7</td><td class="num">5,752 &plusmn; 93</td><td class="assess">Follows lead; As K&alpha; overlaps Pb L&alpha;</td></tr>
+          <tr><td>Mn, ppm</td><td class="num">393 &plusmn; 39</td><td class="num">1,383 &plusmn; 55</td><td class="num">398 &plusmn; 37</td><td class="assess">Rises together with cobalt: Mn/Co = 0.420</td></tr>
+          <tr><td>Ni, ppm</td><td class="num">31 &plusmn; 7</td><td class="num">147 &plusmn; 17</td><td class="num">97 &plusmn; 10</td><td class="assess">Rises together with cobalt: Ni/Co = 0.045</td></tr>
+          <tr><td>Fe, ppm</td><td class="num">6,990 &plusmn; 120</td><td class="num">7,540 &plusmn; 120</td><td class="num">3,383 &plusmn; 73</td><td class="assess">Diluted in the green enamel</td></tr>
+          <tr><td>S, wt.%</td><td class="num">0.455 &plusmn; 0.020</td><td class="num">0.978 &plusmn; 0.024</td><td class="num">10.24 &plusmn; 0.12</td><td class="assess">Very high on the green: to be checked for the Pb M&alpha; overlap</td></tr>
+          <tr><td>Si, wt.%</td><td class="num">36.35 &plusmn; 0.30</td><td class="num">37.90 &plusmn; 0.28</td><td class="num">18.42 &plusmn; 0.21</td><td class="assess">Siliceous glaze; the reading includes part of the body</td></tr>
+          <tr><td>Al, wt.%</td><td class="num">6.48 &plusmn; 0.18</td><td class="num">7.08 &plusmn; 0.18</td><td class="num">2.34 &plusmn; 0.12</td><td class="assess">Aluminosilicate matrix</td></tr>
+          <tr><td>Ca, wt.%</td><td class="num">4.148 &plusmn; 0.048</td><td class="num">3.930 &plusmn; 0.043</td><td class="num">1.418 &plusmn; 0.023</td><td class="assess">Calcium flux: a lime-alkali glaze</td></tr>
+          <tr><td>K, wt.%</td><td class="num">2.205 &plusmn; 0.033</td><td class="num">2.225 &plusmn; 0.031</td><td class="num">0.898 &plusmn; 0.020</td><td class="assess">Potassium flux of the same glaze</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="xrf-cap">Instrument readings with the reported &plusmn;3&sigma; uncertainty, transcribed from the three protocols. Also recorded, white/blue/green: Rb 347/356/275, Sr 65/67/47, Zr 53/54/32, Nb 27/29/62, Ba 165/175/236, Cr 106/204/265, Ti 510/490/220, P 140/190/398 ppm. Not detected on any of the three areas: Ag, Mo, Pr, Sc, V. Light-element balance 47.85/44.38/60.79 wt.%. The complete tables are in the article.</p>
+
+      <div class="xrf-note"><strong>Cobalt blue and enamel green: two colouring systems.</strong> The blue of the reign mark is a cobalt-bearing zone low in lead: 3,295 ppm cobalt against 42 ppm on the white glaze (about 78 times), with lead almost unchanged (199 against 105 ppm). The green is enriched in lead (31,060 ppm, about 296 times the white glaze) and in copper (3,869 ppm, 45 times). The separation of a cobalt blue low in lead from a lead&ndash;copper green is compatible with the <em>doucai</em> scheme &mdash; cobalt beneath the glaze, enamels on top of it &mdash; documented non-destructively for Chenghua-marked wares (Gong et al., 2023). The study describes the vessel as <em>doucai</em>; this catalogue entry uses the conventional term <em>famille verte</em> for its palette. A surface measurement does not show the layer order or the firing history, and the measured lead is a diluted surface signal rather than the bulk recipe of the enamel.</div>
+
+      <div class="xrf-note"><strong>The white glaze among attributed Qing white glazes.</strong> As elemental mass ratios, the white glaze of the vessel is close to the nominal white zone of the Qianlong jug of the reference corpus: Ca/K 1.881 against 1.854 and Ca/Sr 638.2 against 643.7 (differences of about 1.5 and 0.9 percent), Mg/Al 0.238 against 0.245; strontium (65 ppm) and yttrium (27 ppm) coincide, zinc is 46 against 51 ppm. It is a lime-alkali glaze (Si 36.35, Al 6.48, Ca 4.148, K 2.205 wt.%). The other two references, a Daoguang vase and a Qianlong lid, differ substantially (Ca/K 0.587 and 0.508): Qing imperial glazes were not a single recipe. Rubidium (347 against 252 ppm), zirconium (53 against 41 ppm), lead (105 against 20 ppm) and K/Rb (63.5 against 89.6) distinguish the vessel from the jug, and the &ldquo;white&rdquo; spot of the jug itself contains visible blue (668 ppm Co), so it is not a pure white-glaze comparator. No provenance and no chronological boundary can be drawn from single spots.</div>
+
+      <div class="xrf-note"><strong>The cobalt of the blue mark.</strong> The blue contains 3,295 ppm cobalt with Mn/Co = 0.420, Ni/Co = 0.045, Fe/Co = 2.288, As/Co = 0.053 and Pb/Co = 0.060. The Mn/Co value lies within the range of the four comparative blue measurements (0.366&ndash;0.666) and differs from the blue of the Qianlong jug (0.434) by 3.3 percent. After subtracting the local white background (blue minus white, so that the glaze matrix largely cancels) the vessel gives D<sub>Co</sub> = 3,253 &plusmn; 70, D<sub>Mn</sub> = 990 &plusmn; 67 and D<sub>Ni</sub> = 116 &plusmn; 18 ppm, that is Mn/Co = 0.304 &plusmn; 0.022 against 0.293 &plusmn; 0.051 for the jug and Ni/Co = 0.036 against 0.034. Arsenic and lead differ: As/Co 0.044 against 0.031 and Pb/Co 0.029 against about zero. These are descriptive comparisons of single spots, not a statistical match.</div>
+
+      <div class="xrf-note"><strong>A caution from published analyses.</strong> Quantitative LA-ICP-MS data for Qing underglaze blues published by Giannini, Freestone and Shortland (2017) give Mn/Co between 3.65 and 5.90, against 0.420 measured here; for the comparator dated to about 1890 the ratio is about 11 times higher. The owner-attributed Qianlong jug shows the same low ratio as this vessel (0.434), so within this corpus the low value is not by itself proof of a modern or imported pigment; but the discrepancy cannot be dismissed. Different measurement depths, calibrations, matrix effects, raw materials and processing are competing explanations, and published data and pXRF reports are evidence but not interchangeable calibrations.</div>
+
+      <h3>Comparison with reference porcelains attributed to the Qing imperial period</h3>
+      <div class="xrf-scroll">
+      <table class="xrf-table">
+        <thead><tr><th>Zone</th><th class="num">K %</th><th class="num">Ca %</th><th class="num">Fe %</th><th class="num">Pb, ppm</th><th class="num">Ca/K</th><th class="num">Ca/Sr</th><th class="num">Mg/Al</th><th class="num">K/Rb</th></tr></thead>
+        <tbody>
+          <tr><td><strong>This vessel, white glaze</strong></td><td class="num"><strong>2.205</strong></td><td class="num"><strong>4.148</strong></td><td class="num"><strong>0.699</strong></td><td class="num"><strong>105</strong></td><td class="num"><strong>1.881</strong></td><td class="num"><strong>638.2</strong></td><td class="num"><strong>0.238</strong></td><td class="num"><strong>63.5</strong></td></tr>
+          <tr><td>Qianlong jug</td><td class="num">2.257</td><td class="num">4.184</td><td class="num">0.660</td><td class="num">20</td><td class="num">1.854</td><td class="num">643.7</td><td class="num">0.245</td><td class="num">89.6</td></tr>
+          <tr><td>Qianlong lid</td><td class="num">2.431</td><td class="num">1.235</td><td class="num">0.681</td><td class="num">419</td><td class="num">0.508</td><td class="num">190.0</td><td class="num">0.161</td><td class="num">100.5</td></tr>
+          <tr><td>Daoguang vase</td><td class="num">3.516</td><td class="num">2.064</td><td class="num">0.249</td><td class="num">58</td><td class="num">0.587</td><td class="num">299.1</td><td class="num">0.188</td><td class="num">104.3</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="xrf-cap">Nominal white zones. Ca/K, Ca/Sr, Mg/Al and K/Rb are elemental mass ratios of the uncorrected instrument output. The jug&rsquo;s white spot contains visible blue.</p>
+      <div class="xrf-scroll">
+      <table class="xrf-table">
+        <thead><tr><th>Blue zone</th><th class="num">Co, ppm</th><th class="num">Mn/Co</th><th class="num">Ni/Co</th><th class="num">Fe/Co</th><th class="num">As/Co</th><th class="num">Pb/Co</th></tr></thead>
+        <tbody>
+          <tr><td><strong>This vessel, blue of the mark</strong></td><td class="num"><strong>3,295</strong></td><td class="num"><strong>0.420</strong></td><td class="num"><strong>0.045</strong></td><td class="num"><strong>2.288</strong></td><td class="num"><strong>0.053</strong></td><td class="num"><strong>0.060</strong></td></tr>
+          <tr><td>Qianlong jug, blue</td><td class="num">2,649</td><td class="num">0.434</td><td class="num">0.066</td><td class="num">2.590</td><td class="num">0.032</td><td class="num">0.007</td></tr>
+          <tr><td>Dragon doucai, blue</td><td class="num">1,347</td><td class="num">0.666</td><td class="num">0.109</td><td class="num">2.906</td><td class="num">0.350</td><td class="num">0.457</td></tr>
+          <tr><td>Panel, blue</td><td class="num">5,514</td><td class="num">0.366</td><td class="num">0.062</td><td class="num">0.708</td><td class="num">0.118</td><td class="num">0.258</td></tr>
+          <tr><td>&ldquo;Jug 3&rdquo;, blue</td><td class="num">3,741</td><td class="num">0.394</td><td class="num">0.067</td><td class="num">1.660</td><td class="num">0.036</td><td class="num">0.006</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="xrf-cap">Blue decoration. Ratios are elemental mass ratios of the uncorrected instrument output. The attributions, and the pairing of the jug&rsquo;s white and blue spots, were supplied by the owner and not independently verified (article, Tables 2, 5&ndash;7).</p>
+
+      <div class="xrf-note"><strong>Attribution evidence and its limits.</strong> The analysis supports the compositional compatibility of the vessel with historical Qing glaze and decoration technologies: a lime-alkali white glaze close to the owner-attributed Qianlong jug, a cobalt blue low in lead and a lead&ndash;copper green enamel. XRF does not authenticate the vessel, establish an imperial origin or confirm a Guangxu (1875&ndash;1908) date; the reign mark, the archaistic form and the imperial status remain to be assessed on the object itself, and later manufacture or historical copying cannot be ruled out. The comparison is constrained by differing instrument modes (50 s and 30 s reports), the partly blue reference spot, spectral overlaps (Pb L&alpha; on As K&alpha;, Pb M&alpha; on S K&alpha;, Fe K&beta; on Co K&alpha;) and incomplete calibration information. The article recommends repeated measurements with raw spectra and standards, layer-thickness microscopy, micro-XRF and Raman spectroscopy; it is a non-peer-reviewed research preprint, not a certificate of authenticity.</div>
+
+      <div class="figure-row protocols">
+        <figure>
+          <a href="images/ro-qing-094-xrf-white.jpg" target="_blank" rel="noopener"><img src="images/ro-qing-094-xrf-white.jpg" alt="pXRF protocol, Sample ID 8 (project sudbel) — white glaze of the vase, 50 s" loading="lazy"></a>
+          <figcaption>Fig. 4. pXRF protocol, Sample ID 8 (project &ldquo;сосудбел&rdquo;) &mdash; white glaze, 50 s. Click to open full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/ro-qing-094-xrf-blue.jpg" target="_blank" rel="noopener"><img src="images/ro-qing-094-xrf-blue.jpg" alt="pXRF protocol, Sample ID 8 (project sudsin) — blue of the reign mark, 50 s" loading="lazy"></a>
+          <figcaption>Fig. 5. pXRF protocol, Sample ID 8 (project &ldquo;сосудсин&rdquo;) &mdash; blue of the reign mark, 50 s. Click to open full size.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/ro-qing-094-xrf-green.jpg" target="_blank" rel="noopener"><img src="images/ro-qing-094-xrf-green.jpg" alt="pXRF protocol, Sample ID 8 (project sudzel) — green enamel, 50 s" loading="lazy"></a>
+          <figcaption>Fig. 6. pXRF protocol, Sample ID 8 (project &ldquo;сосудзел&rdquo;) &mdash; green enamel, 50 s. Click to open full size.</figcaption>
+        </figure>
+      </div>
+
+      <div class="xrf-actions">
+        <a class="xrf-btn primary" href="ro-qing-094-xrf-study.html">Read the full research article &rarr;</a>
+        <a class="xrf-btn" href="https://doi.org/10.5281/zenodo.25426773" target="_blank" rel="noopener">Zenodo record &middot; doi:10.5281/zenodo.25426773</a>
+        <a class="xrf-btn" href="ro-qing-094-xrf-protocols.pdf" target="_blank" rel="noopener">Download the three XRF protocols (PDF)</a>
+      </div>
+    </section>
+
     <div class="bibliography-block">
       <div class="bibliography-block__title">Bibliography</div>
       <div class="bibliography-block__list">
         <div>Dronova, N. "Что надо знать о старинном китайском фарфоре." Sunlight-supported edition.</div>
         <div>Jingdezhen imperial kiln comparative material, published Qing court collection catalogues.</div>
         <div>General reference literature on late Qing archaistic famille verte porcelain.</div>
+        <div>Dronova, N. (2026). <em>Portable X-ray Fluorescence Study of an Archaistic Doucai Porcelain Vessel Bearing a Guangxu Reign Mark: Comparison with Attributed Qing Imperial White Glazes and Underglaze Cobalt Decoration.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.25426773" target="_blank" rel="noopener">doi:10.5281/zenodo.25426773</a>. <a href="ro-qing-094-xrf-study.html">Full text on this site</a>.</div>
+        <div>Gong, Y., Xiong, Y., Wang, E., &amp; Chen, J. (2023). Enamels analysis of Doucai porcelain with Chenghua mark by non-destructive micro-EDXRF. <em>X-Ray Spectrometry</em>, 52(2), 62&ndash;71. <a href="https://doi.org/10.1002/xrs.3316" target="_blank" rel="noopener">doi:10.1002/xrs.3316</a>.</div>
+        <div>Giannini, R., Freestone, I. C., &amp; Shortland, A. J. (2017). European cobalt sources identified in the production of Chinese famille rose porcelain. <em>Journal of Archaeological Science</em>, 80, 27&ndash;36. <a href="https://doi.org/10.1016/j.jas.2017.01.011" target="_blank" rel="noopener">doi:10.1016/j.jas.2017.01.011</a>.</div>
       </div>
     </div>
 
@@ -183,7 +295,8 @@ footer{background:var(--parchment); color:var(--muted2); margin-top:2rem; border
           <dt>Decoration</dt><dd>Bronze-Form Registers, Confronting Creature Motif</dd>
           <dt>Handles</dt><dd>4 loop handles</dd>
           <dt>Base Mark</dt><dd>大清光緒年製, legible, matches documentation</dd>
-          <dt>Examination</dt><dd>Macro-photography.</dd>
+          <dt>Examination</dt><dd>Macro-photography, pXRF.</dd>
+          <dt>pXRF</dt><dd><a href="#xrf">This vessel</a> &mdash; white glaze, blue mark, green enamel &middot; <a href="https://doi.org/10.5281/zenodo.25426773" target="_blank" rel="noopener">doi:10.5281/zenodo.25426773</a></dd>
         </dl>
       </div>
       <div class="sidebar-author">
@@ -194,6 +307,7 @@ footer{background:var(--parchment); color:var(--muted2); margin-top:2rem; border
       <h3>On This Page</h3>
       <ul>
         <li data-section="description"><a href="#description">Object Description</a></li>
+        <li data-section="xrf"><a href="#xrf">pXRF Analysis</a></li>
       </ul>
     </nav>
   </aside>
@@ -221,7 +335,7 @@ footer{background:var(--parchment); color:var(--muted2); margin-top:2rem; border
 </footer>
 
 <script>
-const sections = ['description'];
+const sections = ['description','xrf'];
 const navItems = document.querySelectorAll('#sidebar-nav li[data-section] a');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {

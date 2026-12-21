@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pXRF Study of the Archaistic Vessel with a Guangxu Reign Mark (ro-qing-094) — Atlas of Chinese Porcelain Diagnostics</title>
+  <meta name="description" content="Research preprint by Professor Nona Dronova: non-destructive pXRF of the white glaze, the blue of the reign mark and the green enamel of an archaistic doucai vessel bearing a Guangxu reign mark, compared with owner-attributed Qing imperial white glazes, underglaze cobalt decoration and published LA-ICP-MS data." />
+  <meta name="author" content="Nona Dronova" />
+  <meta name="citation_title" content="Portable X-ray Fluorescence Study of an Archaistic Doucai Porcelain Vessel Bearing a Guangxu Reign Mark: Comparison with Attributed Qing Imperial White Glazes and Underglaze Cobalt Decoration" />
+  <meta name="citation_author" content="Dronova, Nona" />
+  <meta name="citation_publication_date" content="2026/12/19" />
+  <meta name="citation_doi" content="10.5281/zenodo.25426773" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:#1a1410;--stone:#f7f4ef;--parchment:#ede8df;--parchment2:#e4ddd1;
+      --gold:#b8860b;--gold-lt:#d4a843;--ru-blue:#7a9bab;--border:#ccc4b4;--border2:#ddd7cc;
+      --muted:#6b6255;--muted2:#3a342c;
+      --font-heading:'Cormorant Garamond',serif;--font-body:'Inter',sans-serif;
+      --max-width:1100px;--gutter:2rem;--transition:0.2s ease;
+      --space-xs:.25rem;--space-sm:.5rem;--space-md:1rem;--space-lg:1.5rem;
+      --space-xl:2rem;--space-2xl:3rem;--space-3xl:4rem;--space-4xl:6rem;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:16px;scroll-behavior:smooth}
+    body{background:var(--stone);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;animation:fadeIn .3s ease forwards}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    ul{list-style:none}
+
+    .navbar{background:var(--stone);border-bottom:1px solid var(--border);height:56px;position:sticky;top:0;z-index:100}
+    .navbar-inner{max-width:var(--max-width);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;height:100%}
+    .navbar-logo{font-family:var(--font-heading);font-size:1rem;font-weight:400;letter-spacing:.06em}
+    .navbar-links{display:flex;gap:var(--space-xl)}
+    .navbar-links a{font-family:var(--font-body);font-size:.8125rem;font-weight:500;letter-spacing:.05em;color:var(--muted);transition:color var(--transition)}
+    .navbar-links a:hover,.navbar-links a.active{color:var(--ink)}
+
+    .breadcrumb-wrap{border-bottom:1px solid var(--border2)}
+    .breadcrumb{max-width:var(--max-width);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:var(--space-sm);height:40px;font-family:var(--font-body);font-size:.75rem;color:var(--muted)}
+    .breadcrumb a{color:var(--muted);transition:color var(--transition)}
+    .breadcrumb a:hover{color:var(--ink)}
+    .breadcrumb-sep{color:var(--border);font-size:.65rem}
+    .breadcrumb-current{color:var(--ink);font-weight:500}
+
+    .page-wrapper{max-width:var(--max-width);margin:0 auto;padding:0 var(--gutter)}
+    .layout-article{display:grid;grid-template-columns:1fr 280px;gap:4rem;align-items:start;padding-top:var(--space-3xl);padding-bottom:var(--space-4xl)}
+    .col-main{min-width:0}
+    .col-sidebar{position:sticky;top:calc(56px + var(--space-xl))}
+
+    .object-id{font-family:var(--font-body);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-md)}
+    .object-id span{color:var(--gold)}
+    h1{font-family:var(--font-heading);font-size:2.4rem;font-weight:300;line-height:1.2;letter-spacing:.01em;color:var(--ink);margin-bottom:var(--space-sm)}
+    .object-subtitle{font-family:var(--font-heading);font-size:1.2rem;font-weight:300;font-style:italic;color:var(--muted);margin-bottom:var(--space-2xl)}
+    .header-rule{border:none;border-top:1px solid var(--border);margin-bottom:var(--space-xl)}
+
+    .tag-row{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-bottom:var(--space-xl)}
+    .tag{font-family:var(--font-body);font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--parchment);border:1px solid var(--border2);padding:.2rem .6rem}
+
+    .hero-figure{margin-bottom:var(--space-2xl)}
+    .hero-figure img{width:100%;border:1px solid var(--border2)}
+    .figure{margin:var(--space-2xl) 0}
+    .figure img{width:100%;border:1px solid var(--border2)}
+    .figure-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);margin:var(--space-2xl) 0}
+    .figure-caption{font-family:var(--font-body);font-size:.8125rem;font-style:italic;color:var(--muted);line-height:1.5;margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--border2)}
+    .figure-number{font-style:normal;font-weight:600;color:var(--muted2)}
+
+    h2{font-family:var(--font-heading);font-size:1.7rem;font-weight:400;line-height:1.3;color:var(--ink);margin-top:var(--space-3xl);margin-bottom:var(--space-md);padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+    h3{font-family:var(--font-heading);font-size:1.2rem;font-weight:600;line-height:1.4;color:var(--muted2);margin-top:var(--space-xl);margin-bottom:var(--space-sm)}
+
+    .col-main p{font-family:var(--font-body);font-size:.9375rem;font-weight:400;line-height:1.75;color:var(--ink);margin-bottom:var(--space-md);max-width:68ch}
+
+    .micro-block{background:var(--parchment);border:1px solid var(--border);padding:var(--space-lg);margin:var(--space-2xl) 0}
+    .micro-header{font-family:var(--font-body);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-md);padding-bottom:var(--space-sm);border-bottom:1px solid var(--border2)}
+    .micro-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-md)}
+    .micro-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md)}
+    .micro-item{display:flex;flex-direction:column}
+    .micro-mag{display:inline-block;font-family:var(--font-body);font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);background:var(--ink);padding:.2rem .5rem;align-self:flex-start;margin-bottom:-1px}
+    .micro-image{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--border2)}
+    .micro-image-tall{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--border2)}
+    .micro-caption{font-family:var(--font-body);font-size:.75rem;font-style:italic;color:var(--muted);line-height:1.5;margin-top:.4rem}
+
+    .note{border-left:3px solid var(--gold);background:var(--parchment);padding:var(--space-lg);margin:var(--space-xl) 0;font-family:var(--font-body);font-size:.875rem;line-height:1.7;color:var(--ink)}
+    .note-ru{border-left:3px solid var(--ru-blue);background:var(--parchment);padding:var(--space-lg);margin:var(--space-xl) 0;font-family:var(--font-body);font-size:.875rem;line-height:1.7;color:var(--ink)}
+
+    .table-wrapper{overflow-x:auto;margin:var(--space-xl) 0;border:1px solid var(--border)}
+    .sci-table{width:100%;border-collapse:collapse;font-family:var(--font-body);font-size:.875rem}
+    .sci-table thead th{font-family:var(--font-body);font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--parchment2);padding:.75rem var(--space-md);border-bottom:2px solid var(--border);text-align:left;white-space:nowrap}
+    .sci-table tbody td{padding:.65rem var(--space-md);border-bottom:1px solid var(--border2);color:var(--ink);line-height:1.5;vertical-align:top}
+    .sci-table tbody tr:nth-child(even) td{background:var(--stone)}
+    .sci-table tbody tr:last-child td{border-bottom:none}
+    .sci-table tbody tr{transition:background var(--transition)}
+    .sci-table tbody tr:hover td{background:var(--parchment)}
+
+    .diagnostic-checklist{border:1px solid var(--border);background:var(--parchment);padding:var(--space-lg);margin:var(--space-2xl) 0}
+    .diagnostic-checklist-title{font-family:var(--font-body);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-md)}
+    .diagnostic-item{display:flex;align-items:baseline;gap:var(--space-sm);font-family:var(--font-body);font-size:.875rem;color:var(--ink);padding:.4rem 0;border-bottom:1px solid var(--border2)}
+    .diagnostic-item:last-of-type{border-bottom:none}
+    .diagnostic-item::before{content:'✓';color:var(--gold);font-weight:600;flex-shrink:0}
+    .diagnostic-confidence{margin-top:var(--space-md);padding-top:var(--space-md);border-top:1px solid var(--border2);font-family:var(--font-body);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .confidence-value{color:var(--ink)}
+
+    .crossref-block{border:1px solid var(--border2);background:var(--stone);padding:var(--space-lg);margin:var(--space-md) 0}
+    .crossref-title{font-family:var(--font-body);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-md)}
+    .crossref-list{display:flex;flex-wrap:wrap;gap:var(--space-sm)}
+    .crossref-link{font-family:var(--font-body);font-size:.8125rem;color:var(--muted2);border:1px solid var(--border2);padding:.3rem .75rem;background:var(--parchment);transition:border-color var(--transition),color var(--transition)}
+    .crossref-link:hover{border-color:var(--border);color:var(--ink)}
+
+    .bibliography{border-top:1px solid var(--border);padding-top:var(--space-xl);margin-top:var(--space-3xl)}
+    .bibliography-title{font-family:var(--font-body);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-lg)}
+    .biblio-entry{font-family:var(--font-body);font-size:.875rem;line-height:1.7;color:var(--ink);padding-left:2rem;text-indent:-2rem;margin-bottom:var(--space-md)}
+
+    .pagination{display:flex;align-items:center;justify-content:space-between;padding:var(--space-xl) 0;border-top:1px solid var(--border);margin-top:var(--space-3xl)}
+    .pagination-link{color:var(--muted);display:flex;flex-direction:column;gap:.2rem;transition:color var(--transition);max-width:45%}
+    .pagination-link:hover{color:var(--ink)}
+    .pagination-label{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .pagination-title{font-family:var(--font-heading);font-size:1rem;color:var(--ink)}
+    .pagination-link.next{text-align:right}
+
+    .sidebar-meta{border:1px solid var(--border2);background:var(--parchment);padding:var(--space-lg);margin-bottom:var(--space-xl)}
+    .sidebar-meta-title{font-family:var(--font-body);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-md);padding-bottom:var(--space-sm);border-bottom:1px solid var(--border2)}
+    .meta-row{display:flex;flex-direction:column;gap:.2rem;padding:.6rem 0;border-bottom:1px solid var(--border2)}
+    .meta-row:last-child{border-bottom:none}
+    .meta-label{font-family:var(--font-body);font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .meta-value{font-family:var(--font-body);font-size:.875rem;color:var(--ink);line-height:1.4}
+    .meta-value a{color:var(--muted2);text-decoration:underline;text-underline-offset:3px;transition:color var(--transition)}
+    .meta-value a:hover{color:var(--ink)}
+    .sidebar-nav-title{font-family:var(--font-body);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-md)}
+    .sidebar-nav ul{border-left:1px solid var(--border)}
+    .sidebar-nav li a{display:block;font-family:var(--font-body);font-size:.8125rem;color:var(--muted);padding:.35rem 0 .35rem var(--space-md);border-left:2px solid transparent;margin-left:-1px;transition:color var(--transition),border-color var(--transition)}
+    .sidebar-nav li a:hover,.sidebar-nav li a.active{color:var(--ink);border-left-color:var(--gold)}
+
+    .footer{background:var(--parchment2);border-top:1px solid var(--border);padding:var(--space-3xl) 0}
+    .footer-inner{max-width:var(--max-width);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--space-3xl)}
+    .footer-label{font-family:var(--font-body);font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-md)}
+    .footer-links{display:flex;flex-direction:column;gap:var(--space-sm)}
+    .footer-links a{font-family:var(--font-body);font-size:.8125rem;color:var(--muted);transition:color var(--transition)}
+    .footer-links a:hover{color:var(--ink)}
+    .footer-desc{font-family:var(--font-body);font-size:.8125rem;color:var(--muted);line-height:1.6}
+    .footer-copy{max-width:var(--max-width);margin:var(--space-2xl) auto 0;padding:var(--space-lg) var(--gutter) 0;border-top:1px solid var(--border2);font-family:var(--font-body);font-size:.75rem;color:var(--muted)}
+
+    @media(max-width:1099px){
+      .layout-article{grid-template-columns:1fr}
+      .col-sidebar{position:static;border-top:1px solid var(--border);padding-top:var(--space-xl);margin-top:var(--space-xl);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xl)}
+      .micro-grid-3{grid-template-columns:repeat(2,1fr)}
+      .footer-inner{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:767px){
+      :root{--gutter:1.25rem}
+      h1{font-size:1.75rem}h2{font-size:1.35rem}
+      .micro-grid-2,.micro-grid-3,.figure-row,.col-sidebar{grid-template-columns:1fr}
+      .footer-inner{grid-template-columns:1fr;gap:var(--space-xl)}
+      .navbar-links{display:none}
+    }
+
+    .xrf-actions{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin:var(--space-lg) 0}
+    .xrf-btn{display:inline-block;font-family:var(--font-body);font-size:.8125rem;font-weight:500;letter-spacing:.03em;padding:.55rem 1rem;border:1px solid var(--border);background:var(--parchment);color:var(--muted2);transition:border-color var(--transition),color var(--transition)}
+    .xrf-btn:hover{border-color:var(--gold);color:var(--ink)}
+    .xrf-btn.primary{background:var(--ink);color:var(--stone);border-color:var(--ink)}
+    .xrf-btn.primary:hover{background:var(--muted2);color:var(--stone)}
+    .xrf-protocols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md)}
+    .xrf-protocols a{display:block}
+    .xrf-protocols img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top left;border:1px solid var(--border2);background:#fff}
+    .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    @media(max-width:767px){.xrf-protocols{grid-template-columns:1fr}}
+    .xrf-protocols.xrf-one{grid-template-columns:minmax(0,420px)}
+    .col-main a.uri{overflow-wrap:anywhere;word-break:break-all;color:var(--muted2);text-decoration:underline}
+    .col-main ul,.col-main ol{margin:0 0 1rem 1.25rem;font-size:.9375rem;line-height:1.7}
+  .col-main ul{list-style:disc}
+    html{scroll-padding-top:72px}
+    .col-main p.formula{text-align:center;font-family:var(--font-heading);font-size:1.15rem;margin:1rem 0}
+    .col-main a.cite{color:var(--muted2);text-decoration:none;border-bottom:1px dotted var(--border)}
+    .col-main p.table-note{font-size:.8125rem;color:var(--muted)}
+    .col-main .ref-list li{margin-bottom:var(--space-md)}
+    .col-main .ref-list li p{margin-bottom:0}
+    /* table headers may wrap, so wide tables fit the column instead of scrolling sideways */
+    .col-main .sci-table thead th{white-space:normal}
+    .col-main .table-wrapper:has(thead th:nth-child(5)) .sci-table th,
+    .col-main .table-wrapper:has(thead th:nth-child(5)) .sci-table td{padding-left:.6rem;padding-right:.6rem}
+    .col-main .table-wrapper:has(thead th:nth-child(n+6)) .sci-table th,
+    .col-main .table-wrapper:has(thead th:nth-child(n+6)) .sci-table td{padding-left:.5rem;padding-right:.5rem}
+    .col-main .sci-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .col-main figure.figure img{background:#fff}
+    /* the record card plus the contents list is taller than a laptop screen: let the sticky sidebar scroll inside itself */
+    .col-sidebar{max-height:calc(100vh - 96px);overflow-y:auto}
+    @media(max-width:767px){.col-sidebar{max-height:none;overflow:visible}}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">Atlas of Chinese Porcelain Diagnostics</a>
+    <ul class="navbar-links">
+      <li><a href="reference-collection.html" class="active">Reference Objects</a></li>
+      <li><a href="methodology.html">Methodology</a></li>
+      <li><a href="book.html">Book</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="author-profile.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb">
+    <a href="reference-collection.html">Reference Objects</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="ro-qing-094.html">ro-qing-094 — Archaistic Famille Verte Vase with Four Loop Handles</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">XRF Research Article</span>
+  </nav>
+</div>
+
+<div class="page-wrapper">
+  <div class="layout-article">
+    <main class="col-main" id="main-content">
+      <p class="object-id">Research Article &middot; Reference Object <span>ro-qing-094</span></p>
+      <h1>Portable X-ray Fluorescence Study of an Archaistic Doucai Porcelain Vessel Bearing a Guangxu Reign Mark: Comparison with Attributed Qing Imperial White Glazes and Underglaze Cobalt Decoration</h1>
+      <p class="object-subtitle">Nona Dronova &mdash; Zenodo, 19 December 2026 &mdash; Archaistic Vessel with a Guangxu Reign Mark &middot; White Glaze &middot; Cobalt Blue &middot; Lead&ndash;Copper Green Enamel</p>
+      <hr class="header-rule" />
+      <div class="xrf-actions">
+        <a class="xrf-btn" href="ro-qing-094.html">&larr; Back to the Atlas entry ro-qing-094</a>
+        <a class="xrf-btn" href="https://doi.org/10.5281/zenodo.25426773" target="_blank" rel="noopener">Zenodo record &middot; doi:10.5281/zenodo.25426773</a>
+        <a class="xrf-btn primary" href="ro-qing-094-xrf-protocols.pdf" target="_blank" rel="noopener">XRF protocols (PDF)</a>
+      </div>
+      <figure class="hero-figure">
+        <img src="data:image/jpeg;base64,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" alt="Archaistic porcelain vase with a tall neck, four striped loop handles at the shoulder, famille verte enamel decoration and an underglaze-blue Guangxu reign mark, overall view, ro-qing-094" style="width:auto;max-width:min(100%,440px);margin:0 auto" />
+        <figcaption class="figure-caption"><span class="figure-number">The investigated vessel.</span> Overall view of the archaistic vase with four loop handles, archaistic decoration in underglaze blue and enamels, and the six-character Guangxu reign mark on the base (private collection).</figcaption>
+      </figure>
+      <div class="note">
+        <strong>Publication note.</strong> Research preprint (draft version 1.0, not peer-reviewed) deposited on Zenodo on 19 December 2026, licensed under Creative Commons Attribution 4.0 International (CC&nbsp;BY&nbsp;4.0). The complete text is reproduced below as deposited; the Zenodo record lists Professor Nona Dronova as the author and carries the PDF and three photographs of the vessel. Editorial notes added on this site are marked as such. The two figure images are rendered from the deposited PDF; Appendix&nbsp;A (complete instrument readings transcribed from the three protocols of the vessel) and Figures&nbsp;A1&ndash;A3 are added on this site for documentation and are not part of the deposited text.
+      </div>
+<h2 id="abstract">Abstract</h2>
+<p>An archaistic porcelain vessel described by its owner as doucai and bearing a Guangxu reign mark (1875&ndash;1908) was investigated by in situ portable X-ray fluorescence (pXRF). Three colour zones were compared with attributed Qing imperial porcelains supplied by the owner, including a Daoguang white glaze, a Qianlong lid and a Qianlong jug, and four blue-decoration measurements associated with the Qianlong/Yongzheng comparative corpus. The white zone of the target exhibited a particularly close six-oxide profile to the nominal white zone of the Qianlong jug: Ca/K = 1.881 versus 1.854 and Ca/Sr = 638.2 versus 643.7 (elemental mass ratios). The target blue zone yielded Co = 3295 ppm and Mn/Co = 0.420, within the observed range of the four comparative blue measurements (0.366&ndash;0.666). Differential blue-minus-background calculations for the target and Qianlong jug yielded Mn/Co = 0.304 and 0.293 and Ni/Co = 0.0357 and 0.0338, respectively. The arsenic and lead signals differed. A green zone was enriched in lead and copper relative to the white zone, consistent with an enamel-like decoration. These observations support compositional compatibility with historical Qing glaze and decoration technologies, but they do not independently authenticate the vessel, establish an imperial origin, or confirm a Guangxu manufacturing date. Instrument-mode differences, layer thickness, mixed measurement spots, spectral overlaps and incomplete calibration information constrain the interpretation.</p>
+<p><strong>Keywords:</strong> Qing porcelain; Guangxu; Qianlong; Yongzheng; Daoguang; doucai; archaistic porcelain; pXRF; cobalt; white glaze; spectral interference; archaeometry.</p>
+<hr />
+<h2 id="introduction">1. Introduction</h2>
+<p>Doucai combines cobalt-blue decoration beneath a transparent glaze with additional coloured enamels. Non-destructive micro-EDXRF studies of Chenghua-marked doucai provide a technological framework for interpreting these distinct colour regions <a class="cite" href="#ref-1">[1]</a>. The present investigation asks whether the measured white-glaze and cobalt profiles of an archaistic, Guangxu-marked vessel are compatible with the owner-attributed Qing imperial reference corpus. The object is designated GX; neither the claimed reign mark nor its archaistic form has been independently examined from a full-object photograph in this study.</p>
+<p>The comparison tests three separate questions: (i) the resemblance of white-zone matrix chemistry; (ii) the resemblance of blue-zone cobalt-associated elements before and after local background subtraction; and (iii) whether the green zone supports a lead/copper-containing enamel interpretation. Published museum and private-collection analyses are used as external comparative evidence, not as calibration standards. Earlier studies show that trace-element distributions can assist comparative grouping of Chinese porcelain glazes <a class="cite" href="#ref-2">[2]</a> and that the cobalt chemistry of underglaze and overglaze decoration may differ fundamentally <a class="cite" href="#ref-3">[3</a>,<a class="cite" href="#ref-4">4]</a>.</p>
+<h2 id="methods">2. Materials and Methods</h2>
+<h3 id="samples">2.1. Samples and Analytical Conditions</h3>
+<p><strong>Table 1. Register of analytical measurements (attributions supplied by the owner; exact dates of manufacture and institutional provenance not independently verified).</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Code</th><th>Object / zone</th><th>Report time</th><th>Attribution / note</th></tr></thead>
+<tbody>
+<tr class="odd"><td>GX-W</td><td>Target vessel, white</td><td>50 s</td><td>Guangxu mark; reported</td></tr>
+<tr class="even"><td>GX-B</td><td>Target vessel, blue</td><td>50 s</td><td>Same vessel; ID 20</td></tr>
+<tr class="odd"><td>GX-G</td><td>Target vessel, green</td><td>50 s</td><td>Same vessel; ID 21</td></tr>
+<tr class="even"><td>DG-W</td><td>Vase, white</td><td>30 s</td><td>Daoguang (1821&ndash;1850)</td></tr>
+<tr class="odd"><td>QL-L</td><td>Lid, white</td><td>50 s</td><td>Qianlong (1736&ndash;1795); ID 36</td></tr>
+<tr class="even"><td>QL-W</td><td>Jug 1, nominal white</td><td>30 s</td><td>Qianlong; blue within spot</td></tr>
+<tr class="odd"><td>QL-B</td><td>Jug 1, blue</td><td>30 s</td><td>Qianlong; paired provisionally with QL-W</td></tr>
+<tr class="even"><td>R-D</td><td>Dragon doucai, blue</td><td>50 s</td><td>Qing reference; exact reign pending</td></tr>
+<tr class="odd"><td>R-P</td><td>Panel, blue</td><td>50 s</td><td>Qing reference; ID 9; reign pending</td></tr>
+<tr class="even"><td>R-J3</td><td>&ldquo;jug 3 blue&rdquo; report</td><td>30 s</td><td>Qing reference; identity/reign pending</td></tr>
+</tbody>
+</table></div>
+<p class="table-note"><em>Editorial note (added on this site): the three protocol images of the target vessel reproduced in the Appendix all carry Sample ID 8, as stated in Section 2.1; the entries &ldquo;ID 20&rdquo; and &ldquo;ID 21&rdquo; are given here as in the deposited text.</em></p>
+<p>The owner describes the reference objects as attributed Qing imperial porcelains, including Qianlong and Yongzheng (1723&ndash;1735). Individual reign assignments for R-D, R-P and R-J3 have not been supplied. The filename of R-J3 refers to elephants, but its report label reads jug 3; its identity is therefore provisional. The duplicate image of the Qianlong lid is counted once. QL-W and QL-B are paired on the basis of the jug labels and the owner&rsquo;s description; this relationship should be confirmed against the object register.</p>
+<p>The GX measurements were acquired with an Olympus instrument (serial 940487), Geochem (3-Beam) Extra, 50 s, in situ, Sample ID 8. GX-B was measured on 15 December 2026 at 17:29:18; GX-G at 17:30:46. QL-L and R-P show the same serial number and analytical mode. R-D displays three beams, but its instrument header is cropped. The 30 s reports show two beams; their instrument serial numbers and full mode settings are not visible. The study therefore uses a related pXRF report corpus, not a proven identical calibration for every reference. Original numeric channel spectra, beam voltages/filters, live times, detector resolution, glaze thickness, angle and repeated measurements were unavailable. The source material consists of instrument-report images supplied by the owner.</p>
+<h3 id="data-treatment">2.2. Data Treatment and Working Protocol</h3>
+<p>Elemental concentrations are transcribed as reported; 1 wt% = 10,000 ppm. ND denotes not detected at the reported limit, not zero; NR denotes no reported value. LE is the reported light-element balance, not a direct oxygen measurement. The working OLY-GEO-CERAMICS 1.0 protocol supplied by the owner is an analytical framework, not a manufacturer-validated ceramic calibration.</p>
+<p>For a nominal oxide E<sub>a</sub>O<sub>b</sub>, its equivalent concentration is calculated as</p>
+<p class="formula">C<sub>oxide</sub> = C<sub>E</sub> &times; M(E<sub>a</sub>O<sub>b</sub>) / (a &times; M(E))</p>
+<p>where M is molar mass. Fe<sub>2</sub>O<sub>3</sub>, MnO, CoO, NiO, As<sub>2</sub>O<sub>3</sub> and PbO are reporting conventions, not evidence of oxidation state or mineral phases. A six-oxide closure</p>
+<p class="formula">N<sub>i</sub> = 100 C<sub>i</sub> / &Sigma; C<sub>j</sub></p>
+<p>is applied only to MgO, Al<sub>2</sub>O<sub>3</sub>, SiO<sub>2</sub>, K<sub>2</sub>O, CaO and Fe<sub>2</sub>O<sub>3</sub>. Sodium and unmeasured constituents are excluded, so this is a comparative subcomposition rather than a complete glaze recipe. No universal multiplication factor is used on the low-lead white and blue zones.</p>
+<p>The paired analyses use</p>
+<p class="formula">D<sub>E</sub> = C<sub>blue,E</sub> &minus; C<sub>background,E</sub></p>
+<p>and ratios D<sub>E</sub>/D<sub>Co</sub>. Independent report uncertainties are propagated by quadrature, then by first-order ratio propagation. All &plusmn; values quoted for these calculations are nominal 3-sigma instrument estimates, not full analytical uncertainty. The QL-W spot contains visible blue and 668 ppm Co: its use estimates the difference between two differently coloured spots, not the absolute composition of isolated pigment. The calculation assumes comparable matrix and sampling response and is vulnerable to inter-element covariance, different cover fractions and glaze depth. No inferential population statistics are justified by the small reference corpus.</p>
+<h2 id="white-glaze">3. White-Glaze Comparison</h2>
+<p><strong>Table 2. Reported elemental concentrations in nominal white glaze zones (wt%, unless indicated).</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Element</th><th class="num">QL-W jug</th><th class="num">DG-W</th><th class="num">QL-L lid</th><th class="num">GX-W</th></tr></thead>
+<tbody>
+<tr class="odd"><td>Mg</td><td class="num">1.72</td><td class="num">1.14</td><td class="num">1.03</td><td class="num">1.54</td></tr>
+<tr class="even"><td>Al</td><td class="num">7.01</td><td class="num">6.06</td><td class="num">6.41</td><td class="num">6.48</td></tr>
+<tr class="odd"><td>Si</td><td class="num">40.98</td><td class="num">35.81</td><td class="num">29.67</td><td class="num">36.35</td></tr>
+<tr class="even"><td>K</td><td class="num">2.257</td><td class="num">3.516</td><td class="num">2.431</td><td class="num">2.205</td></tr>
+<tr class="odd"><td>Ca</td><td class="num">4.184</td><td class="num">2.064</td><td class="num">1.235</td><td class="num">4.148</td></tr>
+<tr class="even"><td>Fe</td><td class="num">0.660</td><td class="num">0.249</td><td class="num">0.681</td><td class="num">0.699</td></tr>
+<tr class="odd"><td>S</td><td class="num">0.016</td><td class="num">0.257</td><td class="num">1.426</td><td class="num">0.455</td></tr>
+<tr class="even"><td>Pb (ppm)</td><td class="num">20</td><td class="num">58</td><td class="num">419</td><td class="num">105</td></tr>
+<tr class="odd"><td>LE</td><td class="num">42.96</td><td class="num">50.74</td><td class="num">56.63</td><td class="num">47.85</td></tr>
+</tbody>
+</table></div>
+<figure class="figure">
+<img src="images/ro-qing-094-xrf-fig1.jpg" alt="Bar chart of the reported potassium and calcium concentrations (wt%) in nominal white zones of the Qianlong jug, the Daoguang vase, the Qianlong lid and the Guangxu-marked vessel." loading="lazy" />
+<figcaption class="figure-caption"><span class="figure-number">Figure 1.</span> Reported K and Ca concentrations in nominal white zones (data: Table 2).</figcaption>
+</figure>
+<p><strong>Table 3. Selected trace-element concentrations in nominal white zones (ppm; ND = not detected, NR = not reported).</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Element</th><th class="num">QL-W</th><th class="num">DG-W</th><th class="num">QL-L</th><th class="num">GX-W</th></tr></thead>
+<tbody>
+<tr class="odd"><td>P</td><td class="num">ND (&lt;130)</td><td class="num">120</td><td class="num">2110</td><td class="num">140</td></tr>
+<tr class="even"><td>Ti</td><td class="num">ND (&lt;250)</td><td class="num">ND (&lt;300)</td><td class="num">490</td><td class="num">510</td></tr>
+<tr class="odd"><td>Cr</td><td class="num">109</td><td class="num">ND (&lt;73)</td><td class="num">59</td><td class="num">106</td></tr>
+<tr class="even"><td>Mn</td><td class="num">569</td><td class="num">163</td><td class="num">492</td><td class="num">393</td></tr>
+<tr class="odd"><td>Co</td><td class="num">668</td><td class="num">ND (&lt;47)</td><td class="num">ND (&lt;48)</td><td class="num">42</td></tr>
+<tr class="even"><td>Ni</td><td class="num">107</td><td class="num">ND (&lt;16)</td><td class="num">45</td><td class="num">31</td></tr>
+<tr class="odd"><td>Cu</td><td class="num">19</td><td class="num">99</td><td class="num">ND (&lt;16)</td><td class="num">86</td></tr>
+<tr class="even"><td>Zn</td><td class="num">51</td><td class="num">554</td><td class="num">278</td><td class="num">46</td></tr>
+<tr class="odd"><td>As</td><td class="num">25</td><td class="num">29</td><td class="num">140</td><td class="num">32</td></tr>
+<tr class="even"><td>Rb</td><td class="num">252</td><td class="num">337</td><td class="num">242</td><td class="num">347</td></tr>
+<tr class="odd"><td>Sr</td><td class="num">65</td><td class="num">69</td><td class="num">65</td><td class="num">65</td></tr>
+<tr class="even"><td>Y</td><td class="num">27</td><td class="num">36</td><td class="num">23</td><td class="num">27</td></tr>
+<tr class="odd"><td>Zr</td><td class="num">41</td><td class="num">31</td><td class="num">65</td><td class="num">53</td></tr>
+<tr class="even"><td>Nb</td><td class="num">20</td><td class="num">26</td><td class="num">18</td><td class="num">27</td></tr>
+<tr class="odd"><td>Sn</td><td class="num">45</td><td class="num">29</td><td class="num">22</td><td class="num">26</td></tr>
+<tr class="even"><td>Sb</td><td class="num">38</td><td class="num">41</td><td class="num">31</td><td class="num">87</td></tr>
+<tr class="odd"><td>Ba</td><td class="num">ND (&lt;2500)</td><td class="num">ND (&lt;2700)</td><td class="num">194</td><td class="num">165</td></tr>
+<tr class="even"><td>Hf</td><td class="num">12</td><td class="num">ND (&lt;15)</td><td class="num">27</td><td class="num">15</td></tr>
+<tr class="odd"><td>Th</td><td class="num">22</td><td class="num">32</td><td class="num">24</td><td class="num">NR</td></tr>
+<tr class="even"><td>U</td><td class="num">11</td><td class="num">NR</td><td class="num">10</td><td class="num">9</td></tr>
+</tbody>
+</table></div>
+<p class="table-note"><em>Editorial note (added on this site): the white-glaze protocol of the vessel reports Th 16 &plusmn; 6 ppm (see Appendix A).</em></p>
+<p><strong>Table 4. Six-oxide equivalents and closure. Each entry is unclosed / closed wt%; closure totals 100% using unrounded numbers.</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Oxide</th><th class="num">QL-W</th><th class="num">DG-W</th><th class="num">QL-L</th><th class="num">GX-W</th></tr></thead>
+<tbody>
+<tr class="odd"><td>SiO<sub>2</sub></td><td class="num">87.67 / 77.39</td><td class="num">76.61 / 78.63</td><td class="num">63.47 / 76.55</td><td class="num">77.77 / 76.22</td></tr>
+<tr class="even"><td>Al<sub>2</sub>O<sub>3</sub></td><td class="num">13.25 / 11.69</td><td class="num">11.45 / 11.75</td><td class="num">12.11 / 14.61</td><td class="num">12.24 / 12.00</td></tr>
+<tr class="odd"><td>MgO</td><td class="num">2.85 / 2.52</td><td class="num">1.89 / 1.94</td><td class="num">1.71 / 2.06</td><td class="num">2.55 / 2.50</td></tr>
+<tr class="even"><td>K<sub>2</sub>O</td><td class="num">2.72 / 2.40</td><td class="num">4.24 / 4.35</td><td class="num">2.93 / 3.53</td><td class="num">2.66 / 2.60</td></tr>
+<tr class="odd"><td>CaO</td><td class="num">5.85 / 5.17</td><td class="num">2.89 / 2.96</td><td class="num">1.73 / 2.08</td><td class="num">5.80 / 5.69</td></tr>
+<tr class="even"><td>Fe<sub>2</sub>O<sub>3</sub></td><td class="num">0.94 / 0.83</td><td class="num">0.36 / 0.37</td><td class="num">0.97 / 1.17</td><td class="num">1.00 / 0.98</td></tr>
+<tr class="odd"><td>Unclosed sum</td><td class="num">113.29</td><td class="num">97.43</td><td class="num">82.92</td><td class="num">102.02</td></tr>
+</tbody>
+</table></div>
+<p>The unclosed sums above 100% in QL-W and GX-W are incompatible with literal complete oxide compositions and demonstrate the need to treat the values as instrument-dependent estimates. Closure permits a compositional comparison but cannot repair independent elemental bias or compensate for missing sodium, layer thickness or the body.</p>
+<p><strong>Table 5. Selected elemental mass ratios of nominal white zones.</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Ratio</th><th class="num">QL-W</th><th class="num">DG-W</th><th class="num">QL-L</th><th class="num">GX-W</th></tr></thead>
+<tbody>
+<tr class="odd"><td>Ca/K</td><td class="num">1.854</td><td class="num">0.587</td><td class="num">0.508</td><td class="num">1.881</td></tr>
+<tr class="even"><td>Mg/Al</td><td class="num">0.245</td><td class="num">0.188</td><td class="num">0.161</td><td class="num">0.238</td></tr>
+<tr class="odd"><td>Si/Al</td><td class="num">5.846</td><td class="num">5.909</td><td class="num">4.629</td><td class="num">5.610</td></tr>
+<tr class="even"><td>K/Al</td><td class="num">0.322</td><td class="num">0.580</td><td class="num">0.379</td><td class="num">0.340</td></tr>
+<tr class="odd"><td>Fe/Al</td><td class="num">0.094</td><td class="num">0.041</td><td class="num">0.106</td><td class="num">0.108</td></tr>
+<tr class="even"><td>Ca/Al</td><td class="num">0.597</td><td class="num">0.341</td><td class="num">0.193</td><td class="num">0.640</td></tr>
+<tr class="odd"><td>Ca/Sr</td><td class="num">643.7</td><td class="num">299.1</td><td class="num">190.0</td><td class="num">638.2</td></tr>
+<tr class="even"><td>K/Rb</td><td class="num">89.6</td><td class="num">104.3</td><td class="num">100.5</td><td class="num">63.5</td></tr>
+</tbody>
+</table></div>
+<p>Ca/K and Ca/Sr central values differ by approximately 1.5% and 0.9%, respectively, between GX-W and QL-W (relative to QL-W). The differences are small relative to nominal analytical uncertainty. The measured Sr and Y both coincide at 65 and 27 ppm, respectively; Zn is close (46 versus 51 ppm). The two Qianlong references themselves differ substantially in Ca/K, illustrating intra-period diversity. Rb, Zr, Pb and K/Rb distinguish GX-W from QL-W despite the close major-oxide subcomposition. No geological provenance or chronological boundary can be established from these single spots. The mixed QL-W spot also limits its status as a true white-glaze comparator.</p>
+<figure class="figure">
+<img src="images/ro-qing-094-xrf-fig2.jpg" alt="Bar chart of the six-oxide closure of Al2O3, MgO, K2O, CaO and Fe2O3 for the Qianlong jug, the Daoguang vase, the Qianlong lid and the Guangxu-marked vessel; silica is excluded from the plot but included in the closure denominator." loading="lazy" />
+<figcaption class="figure-caption"><span class="figure-number">Figure 2.</span> Six-oxide closure comparison excluding SiO<sub>2</sub> from the plot (data: Table 4; SiO<sub>2</sub> remains included in the closure denominator).</figcaption>
+</figure>
+<h2 id="blue">4. Cobalt-Bearing Blue Decoration</h2>
+<p><strong>Table 6. Selected reported elemental concentrations (ppm). The first two references have appreciable Pb and Ba signals; the exact layer assignment requires confirmation.</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Element</th><th class="num">R-D</th><th class="num">R-P</th><th class="num">R-J3</th><th class="num">QL-B</th><th class="num">GX-B</th></tr></thead>
+<tbody>
+<tr class="odd"><td>Co</td><td class="num">1347</td><td class="num">5514</td><td class="num">3741</td><td class="num">2649</td><td class="num">3295</td></tr>
+<tr class="even"><td>Mn</td><td class="num">897</td><td class="num">2018</td><td class="num">1474</td><td class="num">1150</td><td class="num">1383</td></tr>
+<tr class="odd"><td>Fe</td><td class="num">3915</td><td class="num">3906</td><td class="num">6210</td><td class="num">6860</td><td class="num">7540</td></tr>
+<tr class="even"><td>Ni</td><td class="num">147</td><td class="num">341</td><td class="num">251</td><td class="num">174</td><td class="num">147</td></tr>
+<tr class="odd"><td>Cu</td><td class="num">11</td><td class="num">ND (&lt;17)</td><td class="num">35</td><td class="num">34</td><td class="num">79</td></tr>
+<tr class="even"><td>Zn</td><td class="num">104</td><td class="num">101</td><td class="num">318</td><td class="num">70</td><td class="num">69</td></tr>
+<tr class="odd"><td>As</td><td class="num">472</td><td class="num">649</td><td class="num">133</td><td class="num">86</td><td class="num">174</td></tr>
+<tr class="even"><td>Cr</td><td class="num">439</td><td class="num">402</td><td class="num">217</td><td class="num">262</td><td class="num">204</td></tr>
+<tr class="odd"><td>Rb</td><td class="num">279</td><td class="num">286</td><td class="num">248</td><td class="num">257</td><td class="num">356</td></tr>
+<tr class="even"><td>Sr</td><td class="num">107</td><td class="num">88</td><td class="num">66</td><td class="num">69</td><td class="num">67</td></tr>
+<tr class="odd"><td>Y</td><td class="num">105</td><td class="num">27</td><td class="num">22</td><td class="num">29</td><td class="num">27</td></tr>
+<tr class="even"><td>Zr</td><td class="num">33</td><td class="num">34</td><td class="num">49</td><td class="num">44</td><td class="num">54</td></tr>
+<tr class="odd"><td>Nb</td><td class="num">17</td><td class="num">22</td><td class="num">20</td><td class="num">21</td><td class="num">29</td></tr>
+<tr class="even"><td>Ba</td><td class="num">5550</td><td class="num">3160</td><td class="num">ND (&lt;2200)</td><td class="num">ND (&lt;2300)</td><td class="num">175</td></tr>
+<tr class="odd"><td>Pb</td><td class="num">615</td><td class="num">1421</td><td class="num">22</td><td class="num">19</td><td class="num">199</td></tr>
+<tr class="even"><td>Hf</td><td class="num">28</td><td class="num">53</td><td class="num">9</td><td class="num">8</td><td class="num">15</td></tr>
+<tr class="odd"><td>U</td><td class="num">8</td><td class="num">6</td><td class="num">10</td><td class="num">14</td><td class="num">7</td></tr>
+</tbody>
+</table></div>
+<p><strong>Table 7. Elemental mass ratios; nominal uncorrected instrument output.</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Ratio</th><th class="num">R-D</th><th class="num">R-P</th><th class="num">R-J3</th><th class="num">QL-B</th><th class="num">GX-B</th></tr></thead>
+<tbody>
+<tr class="odd"><td>Mn/Co</td><td class="num">0.666</td><td class="num">0.366</td><td class="num">0.394</td><td class="num">0.434</td><td class="num">0.420</td></tr>
+<tr class="even"><td>Fe/Co</td><td class="num">2.906</td><td class="num">0.708</td><td class="num">1.660</td><td class="num">2.590</td><td class="num">2.288</td></tr>
+<tr class="odd"><td>Ni/Co</td><td class="num">0.109</td><td class="num">0.062</td><td class="num">0.067</td><td class="num">0.066</td><td class="num">0.045</td></tr>
+<tr class="even"><td>Zn/Co</td><td class="num">0.077</td><td class="num">0.018</td><td class="num">0.085</td><td class="num">0.026</td><td class="num">0.021</td></tr>
+<tr class="odd"><td>As/Co</td><td class="num">0.350</td><td class="num">0.118</td><td class="num">0.036</td><td class="num">0.032</td><td class="num">0.053</td></tr>
+<tr class="even"><td>Pb/Co</td><td class="num">0.457</td><td class="num">0.258</td><td class="num">0.006</td><td class="num">0.007</td><td class="num">0.060</td></tr>
+</tbody>
+</table></div>
+<p>The target&rsquo;s Mn/Co lies within the local observed range of 0.366&ndash;0.666 and differs from QL-B by only 0.0144 (approximately 3.3% relative to QL-B). The nominal propagated 3-sigma thresholds for the ratios are 0.0186 (GX-B) and 0.0311 (QL-B). Both are measured mixed-layer surface responses. R-D and R-P have substantially higher As/Co and Pb/Co than the jug references; Ba is detected at elevated levels, but the high detection limits in the two 30 s reports prevent firm Ba-based grouping. As/Pb spectral interference makes a cobalt-source assignment premature.</p>
+<p><strong>Table 8. Selected unclosed stoichiometric oxide equivalents (wt%).</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Oxide</th><th class="num">R-D</th><th class="num">R-P</th><th class="num">R-J3</th><th class="num">QL-B</th><th class="num">GX-B</th></tr></thead>
+<tbody>
+<tr class="odd"><td>CoO</td><td class="num">0.171</td><td class="num">0.701</td><td class="num">0.476</td><td class="num">0.337</td><td class="num">0.419</td></tr>
+<tr class="even"><td>MnO</td><td class="num">0.116</td><td class="num">0.261</td><td class="num">0.190</td><td class="num">0.148</td><td class="num">0.179</td></tr>
+<tr class="odd"><td>Fe<sub>2</sub>O<sub>3</sub></td><td class="num">0.560</td><td class="num">0.558</td><td class="num">0.888</td><td class="num">0.981</td><td class="num">1.078</td></tr>
+<tr class="even"><td>NiO</td><td class="num">0.0187</td><td class="num">0.0434</td><td class="num">0.0319</td><td class="num">0.0221</td><td class="num">0.0187</td></tr>
+<tr class="odd"><td>As<sub>2</sub>O<sub>3</sub></td><td class="num">0.0623</td><td class="num">0.0857</td><td class="num">0.0176</td><td class="num">0.0114</td><td class="num">0.0230</td></tr>
+</tbody>
+</table></div>
+<h3 id="differential">4.1. Paired Differential Calculation</h3>
+<p><strong>Table 9. Blue-minus-background differences (ppm), central estimates followed by nominal propagated 3-sigma uncertainties.</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Element</th><th class="num">QL-W</th><th class="num">QL-B</th><th class="num">QL difference</th><th class="num">GX-W</th><th class="num">GX-B</th><th class="num">GX difference</th></tr></thead>
+<tbody>
+<tr class="odd"><td>Co</td><td class="num">668</td><td class="num">2649</td><td class="num">1981 &plusmn; 96</td><td class="num">42</td><td class="num">3295</td><td class="num">3253 &plusmn; 70</td></tr>
+<tr class="even"><td>Mn</td><td class="num">569</td><td class="num">1150</td><td class="num">581 &plusmn; 97</td><td class="num">393</td><td class="num">1383</td><td class="num">990 &plusmn; 67</td></tr>
+<tr class="odd"><td>Fe</td><td class="num">6600</td><td class="num">6860</td><td class="num">260 &plusmn; 205</td><td class="num">6990</td><td class="num">7540</td><td class="num">550 &plusmn; 170</td></tr>
+<tr class="even"><td>Ni</td><td class="num">107</td><td class="num">174</td><td class="num">67 &plusmn; 28</td><td class="num">31</td><td class="num">147</td><td class="num">116 &plusmn; 18</td></tr>
+<tr class="odd"><td>Zn</td><td class="num">51</td><td class="num">70</td><td class="num">19 &plusmn; 13</td><td class="num">46</td><td class="num">69</td><td class="num">23 &plusmn; 9</td></tr>
+<tr class="even"><td>As</td><td class="num">25</td><td class="num">86</td><td class="num">61 &plusmn; 8</td><td class="num">32</td><td class="num">174</td><td class="num">142 &plusmn; 9</td></tr>
+<tr class="odd"><td>Cu</td><td class="num">19</td><td class="num">34</td><td class="num">15 &plusmn; 20</td><td class="num">86</td><td class="num">79</td><td class="num">&minus;7 &plusmn; 16</td></tr>
+<tr class="even"><td>Pb</td><td class="num">20</td><td class="num">19</td><td class="num">&minus;1 &plusmn; 6</td><td class="num">105</td><td class="num">199</td><td class="num">94 &plusmn; 8</td></tr>
+</tbody>
+</table></div>
+<p><strong>Table 10. Differential ratios (mass basis; nominal propagated 3-sigma uncertainties).</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Ratio</th><th class="num">Qianlong jug</th><th class="num">Guangxu-marked vessel</th></tr></thead>
+<tbody>
+<tr class="odd"><td>D<sub>Mn</sub> / D<sub>Co</sub></td><td class="num">0.2933 &plusmn; 0.0511</td><td class="num">0.3043 &plusmn; 0.0217</td></tr>
+<tr class="even"><td>D<sub>Ni</sub> / D<sub>Co</sub></td><td class="num">0.0338 &plusmn; 0.0144</td><td class="num">0.0357 &plusmn; 0.0057</td></tr>
+<tr class="odd"><td>D<sub>Fe</sub> / D<sub>Co</sub></td><td class="num">0.1312 &plusmn; 0.1038</td><td class="num">0.1691 &plusmn; 0.0523</td></tr>
+<tr class="even"><td>D<sub>Zn</sub> / D<sub>Co</sub></td><td class="num">0.0096 &plusmn; 0.0064</td><td class="num">0.0071 &plusmn; 0.0028</td></tr>
+<tr class="odd"><td>D<sub>As</sub> / D<sub>Co</sub></td><td class="num">0.0308 &plusmn; 0.0042</td><td class="num">0.0437 &plusmn; 0.0028</td></tr>
+<tr class="even"><td>D<sub>Pb</sub> / D<sub>Co</sub></td><td class="num">&minus;0.0005 &plusmn; 0.0032</td><td class="num">0.0289 &plusmn; 0.0025</td></tr>
+</tbody>
+</table></div>
+<p>The differential Mn/Co and Ni/Co central estimates differ by approximately 3.8% and 5.6%, respectively (relative to QL). Four of the five Mn, Ni, Fe, Zn and As ratios have differences smaller than their combined nominal 3-sigma propagated uncertainty; As does not. The positive Pb contrast in GX also differs from the Qianlong jug. These are descriptive findings, not an independent multivariate match: the ratios share a denominator, and the uncertainties do not include systematic bias or covariance. The negative Cu and Pb differences within uncertainty do not indicate negative elemental concentrations.</p>
+<h2 id="green">5. The Green Decoration and Matrix Sensitivity</h2>
+<p><strong>Table 11. Target vessel, selected colour-zone concentrations (elemental units).</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Element</th><th class="num">GX-W</th><th class="num">GX-B</th><th class="num">GX-G</th></tr></thead>
+<tbody>
+<tr class="odd"><td>Si (wt%)</td><td class="num">36.35</td><td class="num">37.90</td><td class="num">18.42</td></tr>
+<tr class="even"><td>Al (wt%)</td><td class="num">6.48</td><td class="num">7.08</td><td class="num">2.34</td></tr>
+<tr class="odd"><td>K (wt%)</td><td class="num">2.205</td><td class="num">2.225</td><td class="num">0.898</td></tr>
+<tr class="even"><td>Ca (wt%)</td><td class="num">4.148</td><td class="num">3.930</td><td class="num">1.418</td></tr>
+<tr class="odd"><td>Fe (ppm)</td><td class="num">6990</td><td class="num">7540</td><td class="num">3383</td></tr>
+<tr class="even"><td>Co (ppm)</td><td class="num">42</td><td class="num">3295</td><td class="num">659</td></tr>
+<tr class="odd"><td>Cu (ppm)</td><td class="num">86</td><td class="num">79</td><td class="num">3869</td></tr>
+<tr class="even"><td>Pb (ppm)</td><td class="num">105</td><td class="num">199</td><td class="num">31060</td></tr>
+<tr class="odd"><td>As (ppm)</td><td class="num">32</td><td class="num">174</td><td class="num">5752</td></tr>
+<tr class="even"><td>S (wt%)</td><td class="num">0.455</td><td class="num">0.978</td><td class="num">10.24</td></tr>
+</tbody>
+</table></div>
+<p>GX-G exhibits approximately 296-fold Pb and 45-fold Cu enrichment compared with GX-W, while GX-B exhibits approximately 78-fold Co enrichment. This spatial contrast supports an enamel-like lead/copper green decoration and a low-lead cobalt-bearing blue zone, compatible with the doucai technological scheme <a class="cite" href="#ref-1">[1]</a>. It does not determine layer order or firing history, and the net measured Pb content does not demonstrate a high-lead bulk enamel composition because matrix dilution is possible.</p>
+<p><strong>Table 12. Green-zone oxide equivalents and alternative residual-response sensitivity scenario (unclosed wt%). The factor is applied selectively to Pb, Cu and Co; Fe is not multiplied by it in this scenario.</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Oxide</th><th class="num">Unadjusted</th><th class="num">&times;1.28</th><th class="num">&times;1.45</th></tr></thead>
+<tbody>
+<tr class="odd"><td>PbO</td><td class="num">3.346</td><td class="num">4.283</td><td class="num">4.851</td></tr>
+<tr class="even"><td>CuO</td><td class="num">0.484</td><td class="num">0.620</td><td class="num">0.702</td></tr>
+<tr class="odd"><td>CoO</td><td class="num">0.0838</td><td class="num">0.1072</td><td class="num">0.1214</td></tr>
+</tbody>
+</table></div>
+<p>These factors are hypothetical residual under-response scenarios requested by the owner, not demonstrated calibration corrections. Applying a common factor to all constituents before closure would have no effect on the closed composition. The above sensitivity test cannot demonstrate the actual enamel PbO level.</p>
+<h3 id="iron-model">5.1. Independent Illustrative Iron Absorption Model</h3>
+<p>A simple binary SiO<sub>2</sub>&ndash;PbO slab model was used to examine primary Fe fluorescence attenuation independently of the empirical sensitivity factors. The incident energy is assumed to be 20 keV and Fe K-alpha emission 6.40 keV, at incidence and exit angles of 45 degrees to the surface. For mass thickness m,</p>
+<p class="formula">A = (&mu;/&rho;)<sub>incident</sub> / sin &theta;<sub>i</sub> + (&mu;/&rho;)<sub>emission</sub> / sin &theta;<sub>e</sub></p>
+<p class="formula">F(A, m) = [1 &minus; exp(&minus;A m)] / A</p>
+<p>The hypothetical relative iron response factor</p>
+<p class="formula">K<sub>Fe</sub> = F(A<sub>SiO<sub>2</sub></sub>, m) / F(A<sub>mixture</sub>, m)</p>
+<p>Approximate NIST attenuation coefficients <a class="cite" href="#ref-7">[7]</a> and mass-fraction mixing yield A = 101.60 for SiO<sub>2</sub>, 119.55 for 3.346 wt% PbO, and 289.44 for a hypothetical 35 wt% PbO mixture (cm<sup>2</sup>/g).</p>
+<p><strong>Table 13. Illustrative Fe attenuation sensitivity; Fe<sub>2</sub>O<sub>3</sub> unadjusted = 0.484 wt%.</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Assumed PbO (wt%)</th><th class="num">m (g/cm<sup>2</sup>)</th><th class="num">K<sub>Fe</sub></th><th class="num">Fe<sub>2</sub>O<sub>3</sub> &times; K<sub>Fe</sub> (wt%)</th></tr></thead>
+<tbody>
+<tr class="odd"><td>3.346</td><td class="num">0.003</td><td class="num">1.026</td><td class="num">0.496</td></tr>
+<tr class="even"><td>3.346</td><td class="num">0.015</td><td class="num">1.104</td><td class="num">0.534</td></tr>
+<tr class="odd"><td>3.346</td><td class="num">0.030</td><td class="num">1.153</td><td class="num">0.558</td></tr>
+<tr class="even"><td>35.000</td><td class="num">0.003</td><td class="num">1.290</td><td class="num">0.624</td></tr>
+<tr class="odd"><td>35.000</td><td class="num">0.015</td><td class="num">2.258</td><td class="num">1.092</td></tr>
+<tr class="even"><td>35.000</td><td class="num">0.030</td><td class="num">2.714</td><td class="num">1.313</td></tr>
+</tbody>
+</table></div>
+<p>At an assumed density of 3 g/cm<sup>3</sup>, these thicknesses correspond to 10, 50 and 100 micrometres. They are not measured glaze thicknesses. The model omits secondary fluorescence, polychromatic excitation, the underlying body, composition-specific density and built-in instrument corrections. It therefore does not estimate the residual error of Geochem. The physical Fe factors must not be compounded with 1.28&ndash;1.45; neither provides a measured enamel Fe concentration.</p>
+<h3 id="spectral">5.2. Spectral and Multilayer Limitations</h3>
+<p>The strongest concern is Pb L-alpha (approximately 10.55 keV) overlapping As K-alpha (10.54 keV). Pb M-alpha (2.34 keV) also overlaps S K-alpha (2.31 keV); the high reported sulfur in GX-G and some references must be investigated, not automatically assigned to either real sulfur or lead. Fe K-beta (7.06 keV) overlaps Co K-alpha (6.93 keV), and Cr K-beta (5.95 keV) lies near Mn K-alpha (5.90 keV). Check alternative As K-beta, Pb L-beta and Co K-beta lines using raw spectra and standards <a class="cite" href="#ref-6">[6</a>,<a class="cite" href="#ref-8">8]</a>. Possible pulse pile-up (including Pb L-line sums near 21.10, 23.16 and 25.22 keV) and silicon escape features cannot be confirmed from a plotted spectrum alone.</p>
+<p>Lead can both absorb outgoing photons and induce secondary fluorescence; the sign of a residual bias is not predetermined. Different element-specific sampling depths, glaze thickness, diffusion and porcelain body contributions make the homogeneous slab approximation incomplete. An instrument output normalized with an LE balance is not necessarily a true glaze mass composition. These limitations also preclude using unverified trace W, Hf or As signals as chronological markers.</p>
+<h2 id="published">6. Comparison with Published Reference Material</h2>
+<p><strong>Table 14. External published LA-ICP-MS concentrations of underglaze-blue zones, from Giannini et al. <a class="cite" href="#ref-3">[3]</a>, table 4. All values are elemental ppm, except Mn/Co. V&amp;A specimen codes denote accession numbers, not manufacture dates; B.bw specimens are private-collection material.</strong></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Reference</th><th class="num">Co</th><th class="num">Mn</th><th class="num">Fe</th><th class="num">Ni</th><th class="num">As</th><th class="num">Mn/Co</th></tr></thead>
+<tbody>
+<tr class="odd"><td>GX-B (pXRF)</td><td class="num">3295</td><td class="num">1383</td><td class="num">7540</td><td class="num">147</td><td class="num">174</td><td class="num">0.420</td></tr>
+<tr class="even"><td>QL-B (pXRF)</td><td class="num">2649</td><td class="num">1150</td><td class="num">6860</td><td class="num">174</td><td class="num">86</td><td class="num">0.434</td></tr>
+<tr class="odd"><td>B.bw.1830.2</td><td class="num">3236</td><td class="num">13708</td><td class="num">8954</td><td class="num">16</td><td class="num">2.2</td><td class="num">4.24</td></tr>
+<tr class="even"><td>B.bw.1850.1</td><td class="num">4799</td><td class="num">17495</td><td class="num">9608</td><td class="num">45</td><td class="num">7.2</td><td class="num">3.65</td></tr>
+<tr class="odd"><td>B.bw.1890.1</td><td class="num">2062</td><td class="num">9872</td><td class="num">4909</td><td class="num">9</td><td class="num">14.3</td><td class="num">4.79</td></tr>
+<tr class="even"><td>V&amp;A C.459-1915</td><td class="num">3694</td><td class="num">20520</td><td class="num">7986</td><td class="num">105</td><td class="num">113.3</td><td class="num">5.55</td></tr>
+<tr class="odd"><td>V&amp;A C.176-1934</td><td class="num">4214</td><td class="num">24859</td><td class="num">8184</td><td class="num">180</td><td class="num">5.8</td><td class="num">5.90</td></tr>
+</tbody>
+</table></div>
+<p>The dated private-collection comparator around 1890 has Mn/Co about 11.4 times higher than GX-B. Giannini et al. analysed 95 underglaze-blue areas and found a predominantly manganese-rich cobalt association in the sampled Qing underglazes, contrasting with certain arsenic-, nickel- and bismuth-rich overglaze enamels <a class="cite" href="#ref-3">[3]</a>. Their data and the pXRF report corpus are both evidence, but not interchangeable calibrations. Yap&rsquo;s EDXRF study of Straits Chinese porcelains found higher Mn/Co in the Qing/republican series than in its modern examples <a class="cite" href="#ref-5">[5]</a>; those numerical groupings are specific to that series and method. Neither publication justifies a universal chronological threshold for the present Olympus output.</p>
+<p>The owner-attributed Qianlong jug, with similarly low measured Mn/Co, changes the interpretation of the GX finding within this local corpus: the observed ratio is not unique to the target and cannot by itself be treated as proof of a modern or imported pigment. Conversely, the external quantitative mismatch cannot be dismissed. Different measurement depth, calibration, matrix effects, raw materials and processing are competing explanations. Museum-matched pXRF measurements and independent microanalyses, including Bi if possible, would help resolve them.</p>
+<h2 id="conclusions">7. Discussion and Conclusions</h2>
+<p>The principal observation is a two-part compositional resemblance between the GX vessel and QL jug: the nominal white-zone matrix is similar in Ca/K, Ca/Sr, Mg/Al and the six-oxide profile, and the blue-zone differential Mn/Co and Ni/Co are close. The comparison is more meaningful than the cobalt concentration alone, which depends on pigment quantity and sampling. It is nonetheless preliminary: the reference white spot is partly blue, the report modes differ, and the degree of matrix-response cancellation is unknown. The distinct Qianlong lid demonstrates that Qing imperial attribution alone is not a guarantee of a single glaze recipe.</p>
+<p>The green colour zone adds evidence of spatially differentiated lead/copper and cobalt-rich decoration, compatible with the proposed doucai technique. No complete high-lead enamel recipe or stratigraphy can be recovered from these report images. The current data are consistent with, but do not uniquely establish, technological continuity between Qing-period attributed reference porcelains and the Guangxu-marked vessel. The reign mark, archaistic form and imperial status remain claims requiring independent object-based assessment; later manufacture or historical copying cannot be ruled out.</p>
+<p>Future work should collect raw spectra and repeat measurements on multiple pure-white and dark-blue homogeneous zones using the same instrument, beam configuration and fixed contact geometry; establish calibrated performance with matrix-matched glass standards containing Fe, Co, Mn, Ni, Pb and As plus sulfur-free lead glass; verify the QL pairing and individual reign assignments; assess layer thickness using microscopy and elemental distribution by micro-XRF and Raman spectroscopy where appropriate; and obtain a documented late-Qing comparative set with known provenance and marks. Repeated standards and uncertainty budgets are needed before any quantitative residual correction can be validated. No destructive sampling is proposed without appropriate owner or conservator approval.</p>
+<h2 id="data">Data Availability and Declarations</h2>
+<p><strong>Data availability:</strong> The primary evidence consists of owner-supplied instrument-report images and the transcriptions in Tables 1&ndash;14. These tables preserve the reported values used in the analysis but are not a complete raw spectral dataset. Deposit the original reports, raw channel spectra if available, reference-object provenance and acquisition metadata alongside the final Zenodo submission, subject to owner permission.</p>
+<p><strong>Declarations:</strong> Author identity, affiliation, funding, competing interests and permissions to publish the reference reports must be supplied by the researcher before public deposit. This is an unpublished, non-peer-reviewed research draft, not a certificate of authenticity.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li id="ref-1"><p>Gong, Y., Xiong, Y., Wang, E., &amp; Chen, J. (2023). Enamels analysis of Doucai porcelain with Chenghua mark by non-destructive micro-EDXRF. <em>X-Ray Spectrometry</em>, 52(2), 62&ndash;71. <a class="uri" href="https://doi.org/10.1002/xrs.3316" target="_blank" rel="noopener">https://doi.org/10.1002/xrs.3316</a></p></li>
+<li id="ref-2"><p>Fischer, C., &amp; Hsieh, E. (2017). Export Chinese blue-and-white porcelain: compositional analysis and sourcing using non-invasive portable XRF and reflectance spectroscopy. <em>Journal of Archaeological Science</em>, 80, 14&ndash;26. <a class="uri" href="https://doi.org/10.1016/j.jas.2017.01.016" target="_blank" rel="noopener">https://doi.org/10.1016/j.jas.2017.01.016</a></p></li>
+<li id="ref-3"><p>Giannini, R., Freestone, I. C., &amp; Shortland, A. J. (2017). European cobalt sources identified in the production of Chinese famille rose porcelain. <em>Journal of Archaeological Science</em>, 80, 27&ndash;36. <a class="uri" href="https://doi.org/10.1016/j.jas.2017.01.011" target="_blank" rel="noopener">https://doi.org/10.1016/j.jas.2017.01.011</a> (accepted manuscript, Table 4: <a class="uri" href="https://discovery.ucl.ac.uk/id/eprint/1540125/" target="_blank" rel="noopener">https://discovery.ucl.ac.uk/id/eprint/1540125/</a>)</p></li>
+<li id="ref-4"><p>Colomban, P., Simsek Franci, G., Burlot, J., Gallet, X., Zhao, B., &amp; Clais, J.-B. (2023). Non-Invasive On-Site pXRF Analysis of Coloring Agents, Marks and Enamels of Qing Imperial and Non-Imperial Porcelain. <em>Ceramics</em>, 6(1), 447&ndash;474. <a class="uri" href="https://doi.org/10.3390/ceramics6010026" target="_blank" rel="noopener">https://doi.org/10.3390/ceramics6010026</a></p></li>
+<li id="ref-5"><p>Yap, C. T. (1987). X-ray fluorescence studies on low-Z elements of Straits Chinese porcelains using Fe-55 and Cd-109 annular sources. <em>X-Ray Spectrometry</em>, 16(2), 55&ndash;56. <a class="uri" href="https://doi.org/10.1002/xrs.1300160203" target="_blank" rel="noopener">https://doi.org/10.1002/xrs.1300160203</a></p></li>
+<li id="ref-6"><p>US EPA (2007). Method 6200: Field Portable X-Ray Fluorescence Spectrometry for the Determination of Elemental Concentrations in Soil and Sediment, Rev. 0, sections 4.5&ndash;4.7 (interference principles; not a ceramic calibration). <a class="uri" href="https://www.epa.gov/sites/default/files/2015-12/documents/6200.pdf" target="_blank" rel="noopener">https://www.epa.gov/sites/default/files/2015-12/documents/6200.pdf</a></p></li>
+<li id="ref-7"><p>Hubbell, J. H., &amp; Seltzer, S. M. <em>NIST X-Ray Mass Attenuation Coefficients</em>, SRD 126. <a class="uri" href="https://doi.org/10.18434/T4D01F" target="_blank" rel="noopener">https://doi.org/10.18434/T4D01F</a></p></li>
+<li id="ref-8"><p><em>NIST X-Ray Transition Energies Database</em>, SRD 128. <a class="uri" href="https://doi.org/10.18434/T4859Z" target="_blank" rel="noopener">https://doi.org/10.18434/T4859Z</a></p></li>
+</ol>
+<h2 id="appendix-a">Appendix A. Complete Instrument Readings</h2>
+<p class="table-note"><em>Added on this site; not part of the deposited text. Complete readings of the three XRF reports of the target vessel (white glaze, blue of the reign mark, green enamel), in the order of the protocols, with the instrument-reported &plusmn;3&sigma; uncertainty. Values in ppm unless stated as wt.%. ND: not detected, with the reported detection limit in parentheses; a dash marks a line absent from the report. LE is the instrument-reported light-element balance.</em></p>
+<div class="table-wrapper"><table class="sci-table">
+<thead><tr class="header"><th>Element</th><th class="num">White glaze (ID 8)</th><th class="num">&plusmn;3&sigma;</th><th class="num">Blue mark (ID 8)</th><th class="num">&plusmn;3&sigma;</th><th class="num">Green enamel (ID 8)</th><th class="num">&plusmn;3&sigma;</th></tr></thead>
+<tbody>
+<tr class="odd">
+<td>Mg</td>
+<td class="num">1.54 wt.%</td>
+<td class="num">0.49</td>
+<td class="num">2.05 wt.%</td>
+<td class="num">0.45</td>
+<td class="num">1.03 wt.%</td>
+<td class="num">0.49</td>
+</tr>
+<tr class="even">
+<td>Al</td>
+<td class="num">6.48 wt.%</td>
+<td class="num">0.18</td>
+<td class="num">7.08 wt.%</td>
+<td class="num">0.18</td>
+<td class="num">2.34 wt.%</td>
+<td class="num">0.12</td>
+</tr>
+<tr class="odd">
+<td>Si</td>
+<td class="num">36.35 wt.%</td>
+<td class="num">0.30</td>
+<td class="num">37.90 wt.%</td>
+<td class="num">0.28</td>
+<td class="num">18.42 wt.%</td>
+<td class="num">0.21</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td class="num">140</td>
+<td class="num">130</td>
+<td class="num">190</td>
+<td class="num">120</td>
+<td class="num">398</td>
+<td class="num">100</td>
+</tr>
+<tr class="odd">
+<td>S</td>
+<td class="num">4,550</td>
+<td class="num">200</td>
+<td class="num">9,780</td>
+<td class="num">240</td>
+<td class="num">10.24 wt.%</td>
+<td class="num">0.12</td>
+</tr>
+<tr class="even">
+<td>K</td>
+<td class="num">2.205 wt.%</td>
+<td class="num">0.033</td>
+<td class="num">2.225 wt.%</td>
+<td class="num">0.031</td>
+<td class="num">8,980</td>
+<td class="num">200</td>
+</tr>
+<tr class="odd">
+<td>Ca</td>
+<td class="num">4.148 wt.%</td>
+<td class="num">0.048</td>
+<td class="num">3.930 wt.%</td>
+<td class="num">0.043</td>
+<td class="num">1.418 wt.%</td>
+<td class="num">0.023</td>
+</tr>
+<tr class="even">
+<td>Ti</td>
+<td class="num">510</td>
+<td class="num">230</td>
+<td class="num">490</td>
+<td class="num">210</td>
+<td class="num">220</td>
+<td class="num">210</td>
+</tr>
+<tr class="odd">
+<td>Cr</td>
+<td class="num">106</td>
+<td class="num">37</td>
+<td class="num">204</td>
+<td class="num">39</td>
+<td class="num">265</td>
+<td class="num">36</td>
+</tr>
+<tr class="even">
+<td>Mn</td>
+<td class="num">393</td>
+<td class="num">39</td>
+<td class="num">1,383</td>
+<td class="num">55</td>
+<td class="num">398</td>
+<td class="num">37</td>
+</tr>
+<tr class="odd">
+<td>Fe</td>
+<td class="num">6,990</td>
+<td class="num">120</td>
+<td class="num">7,540</td>
+<td class="num">120</td>
+<td class="num">3,383</td>
+<td class="num">73</td>
+</tr>
+<tr class="even">
+<td><strong>Co</strong></td>
+<td class="num"><strong>42</strong></td>
+<td class="num">29</td>
+<td class="num"><strong>3,295</strong></td>
+<td class="num">64</td>
+<td class="num"><strong>659</strong></td>
+<td class="num">31</td>
+</tr>
+<tr class="odd">
+<td>Ni</td>
+<td class="num">31</td>
+<td class="num">7</td>
+<td class="num">147</td>
+<td class="num">17</td>
+<td class="num">97</td>
+<td class="num">10</td>
+</tr>
+<tr class="even">
+<td><strong>Cu</strong></td>
+<td class="num"><strong>86</strong></td>
+<td class="num">11</td>
+<td class="num"><strong>79</strong></td>
+<td class="num">11</td>
+<td class="num"><strong>3,869</strong></td>
+<td class="num">65</td>
+</tr>
+<tr class="odd">
+<td>Zn</td>
+<td class="num">46</td>
+<td class="num">6</td>
+<td class="num">69</td>
+<td class="num">7</td>
+<td class="num">ND (<13)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="even">
+<td>As</td>
+<td class="num">32</td>
+<td class="num">5</td>
+<td class="num">174</td>
+<td class="num">7</td>
+<td class="num">5,752</td>
+<td class="num">93</td>
+</tr>
+<tr class="odd">
+<td>Se</td>
+<td class="num">ND (<3)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<2)</td>
+<td class="num">&mdash;</td>
+<td class="num">24</td>
+<td class="num">6</td>
+</tr>
+<tr class="even">
+<td>Rb</td>
+<td class="num">347</td>
+<td class="num">6</td>
+<td class="num">356</td>
+<td class="num">6</td>
+<td class="num">275</td>
+<td class="num">7</td>
+</tr>
+<tr class="odd">
+<td>Sr</td>
+<td class="num">65</td>
+<td class="num">2</td>
+<td class="num">67</td>
+<td class="num">2</td>
+<td class="num">47</td>
+<td class="num">3</td>
+</tr>
+<tr class="even">
+<td>Y</td>
+<td class="num">27</td>
+<td class="num">3</td>
+<td class="num">27</td>
+<td class="num">3</td>
+<td class="num">ND (<7)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="odd">
+<td>Zr</td>
+<td class="num">53</td>
+<td class="num">3</td>
+<td class="num">54</td>
+<td class="num">3</td>
+<td class="num">32</td>
+<td class="num">4</td>
+</tr>
+<tr class="even">
+<td>Nb</td>
+<td class="num">27</td>
+<td class="num">3</td>
+<td class="num">29</td>
+<td class="num">3</td>
+<td class="num">62</td>
+<td class="num">4</td>
+</tr>
+<tr class="odd">
+<td>Cd</td>
+<td class="num">ND (<24)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<22)</td>
+<td class="num">&mdash;</td>
+<td class="num">39</td>
+<td class="num">18</td>
+</tr>
+<tr class="even">
+<td>Sn</td>
+<td class="num">26</td>
+<td class="num">16</td>
+<td class="num">ND (<31)</td>
+<td class="num">&mdash;</td>
+<td class="num">59</td>
+<td class="num">24</td>
+</tr>
+<tr class="odd">
+<td>Sb</td>
+<td class="num">87</td>
+<td class="num">23</td>
+<td class="num">80</td>
+<td class="num">22</td>
+<td class="num">135</td>
+<td class="num">34</td>
+</tr>
+<tr class="even">
+<td>Ba</td>
+<td class="num">165</td>
+<td class="num">73</td>
+<td class="num">175</td>
+<td class="num">74</td>
+<td class="num">236</td>
+<td class="num">99</td>
+</tr>
+<tr class="odd">
+<td>La</td>
+<td class="num">ND (<2,400)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<2,400)</td>
+<td class="num">&mdash;</td>
+<td class="num">160</td>
+<td class="num">160</td>
+</tr>
+<tr class="even">
+<td>Ce</td>
+<td class="num">170</td>
+<td class="num">140</td>
+<td class="num">ND (<2,800)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<3,100)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="odd">
+<td>Pr</td>
+<td class="num">ND (<3,900)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<3,900)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<4,300)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="even">
+<td>Nd</td>
+<td class="num">350</td>
+<td class="num">300</td>
+<td class="num">ND (<5,500)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<6,100)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="odd">
+<td>Hf</td>
+<td class="num">15</td>
+<td class="num">5</td>
+<td class="num">15</td>
+<td class="num">5</td>
+<td class="num">580</td>
+<td class="num">26</td>
+</tr>
+<tr class="even">
+<td>W</td>
+<td class="num">34</td>
+<td class="num">10</td>
+<td class="num">28</td>
+<td class="num">11</td>
+<td class="num">802</td>
+<td class="num">38</td>
+</tr>
+<tr class="odd">
+<td><strong>Pb</strong></td>
+<td class="num"><strong>105</strong></td>
+<td class="num">5</td>
+<td class="num"><strong>199</strong></td>
+<td class="num">6</td>
+<td class="num"><strong>31,060</strong></td>
+<td class="num">350</td>
+</tr>
+<tr class="even">
+<td>Th</td>
+<td class="num">16</td>
+<td class="num">6</td>
+<td class="num">12</td>
+<td class="num">6</td>
+<td class="num">&mdash;</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="odd">
+<td>U</td>
+<td class="num">9</td>
+<td class="num">3</td>
+<td class="num">7</td>
+<td class="num">3</td>
+<td class="num">&mdash;</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="even">
+<td>Sc</td>
+<td class="num">ND (<480)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<410)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<520)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="odd">
+<td>V</td>
+<td class="num">ND (<86)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<81)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<58)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="even">
+<td>Mo</td>
+<td class="num">ND (<7)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<6)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<3)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="odd">
+<td>Ag</td>
+<td class="num">ND (<93)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<100)</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<110)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="even">
+<td>Au</td>
+<td class="num">&mdash;</td>
+<td class="num">&mdash;</td>
+<td class="num">&mdash;</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<19)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="odd">
+<td>Hg</td>
+<td class="num">&mdash;</td>
+<td class="num">&mdash;</td>
+<td class="num">&mdash;</td>
+<td class="num">&mdash;</td>
+<td class="num">ND (<19)</td>
+<td class="num">&mdash;</td>
+</tr>
+<tr class="even">
+<td>LE</td>
+<td class="num">47.85 wt.%</td>
+<td class="num">0.34</td>
+<td class="num">44.38 wt.%</td>
+<td class="num">0.31</td>
+<td class="num">60.79 wt.%</td>
+<td class="num">0.38</td>
+</tr>
+
+</tbody>
+</table></div>
+<p class="table-note"><em>Source: the three original XRF reports of the investigated vessel (private collection); see Figures A1&ndash;A3. Lead in the green enamel is printed in per cent on the protocol and is given here in ppm; potassium and sulfur are given in the unit of the report.</em></p>
+<div class="micro-block">
+  <p class="micro-header">Original XRF reports &mdash; white glaze, blue of the reign mark and green enamel, Sample ID 8, 50 s each</p>
+  <div class="xrf-protocols">
+    <div class="micro-item">
+      <span class="micro-mag">White glaze &middot; Sample ID 8</span>
+      <a href="images/ro-qing-094-xrf-white.jpg" target="_blank" rel="noopener"><img src="images/ro-qing-094-xrf-white.jpg" alt="XRF report, Sample ID 8 (project sudbel), in situ, 50 s — white glaze of the vessel: element table with ±3σ, spectrum and aiming image." loading="lazy" /></a>
+      <p class="micro-caption"><span class="figure-number">Figure A1.</span> XRF source report: white glaze, Sample ID&nbsp;8, project &ldquo;сосудбел&rdquo;, in&nbsp;situ, 50&nbsp;s. Unaltered report image. Click to open full size.</p>
+    </div>
+    <div class="micro-item">
+      <span class="micro-mag">Blue of the reign mark &middot; Sample ID 8</span>
+      <a href="images/ro-qing-094-xrf-blue.jpg" target="_blank" rel="noopener"><img src="images/ro-qing-094-xrf-blue.jpg" alt="XRF report, Sample ID 8 (project sudsin), in situ, 50 s — blue of the reign mark: element table with ±3σ, spectrum and aiming image." loading="lazy" /></a>
+      <p class="micro-caption"><span class="figure-number">Figure A2.</span> XRF source report: blue of the reign mark, Sample ID&nbsp;8, project &ldquo;сосудсин&rdquo;, in&nbsp;situ, 50&nbsp;s. Unaltered report image. Click to open full size.</p>
+    </div>
+    <div class="micro-item">
+      <span class="micro-mag">Green enamel &middot; Sample ID 8</span>
+      <a href="images/ro-qing-094-xrf-green.jpg" target="_blank" rel="noopener"><img src="images/ro-qing-094-xrf-green.jpg" alt="XRF report, Sample ID 8 (project sudzel), in situ, 50 s — green enamel: element table with ±3σ, spectrum and aiming image." loading="lazy" /></a>
+      <p class="micro-caption"><span class="figure-number">Figure A3.</span> XRF source report: green enamel, Sample ID&nbsp;8, project &ldquo;сосудзел&rdquo;, in&nbsp;situ, 50&nbsp;s. Unaltered report image. Click to open full size.</p>
+    </div>
+  </div>
+</div>
+<h2 id="suggested-citation">Suggested citation</h2>
+<p>Dronova, N. (2026). <em>Portable X-ray Fluorescence Study of an Archaistic Doucai Porcelain Vessel Bearing a Guangxu Reign Mark: Comparison with Attributed Qing Imperial White Glazes and Underglaze Cobalt Decoration.</em> Zenodo, 19 December 2026. <a class="uri" href="https://doi.org/10.5281/zenodo.25426773" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25426773</a></p>
+
+      <nav class="pagination">
+        <a href="ro-qing-094.html" class="pagination-link prev">
+          <span class="pagination-label">&larr; Atlas entry</span>
+          <span class="pagination-title">RO-QING-094 — Archaistic Famille Verte Vase with Four Loop Handles</span>
+        </a>
+        <a href="publications.html" class="pagination-link next">
+          <span class="pagination-label">Publications &rarr;</span>
+          <span class="pagination-title">Index of research articles</span>
+        </a>
+      </nav>
+    </main>
+
+    <aside class="col-sidebar">
+      <div class="sidebar-meta">
+        <p class="sidebar-meta-title">Article Record</p>
+        <div class="meta-row"><span class="meta-label">Author</span><span class="meta-value">Professor Nona Dronova</span></div>
+        <div class="meta-row"><span class="meta-label">Object</span><span class="meta-value"><a href="ro-qing-094.html">ro-qing-094</a> &middot; Archaistic Famille Verte Vase with Four Loop Handles</span></div>
+        <div class="meta-row"><span class="meta-label">XRF Samples</span><span class="meta-value">ID 8 &mdash; white glaze; blue of the reign mark; green enamel</span></div>
+        <div class="meta-row"><span class="meta-label">Method</span><span class="meta-value">X-ray fluorescence (XRF), <em>in situ</em>, 50 s per measurement</span></div>
+        <div class="meta-row"><span class="meta-label">Published</span><span class="meta-value">Zenodo, 19 December 2026, version 1 &middot; <a href="https://doi.org/10.5281/zenodo.25426773" target="_blank" rel="noopener">doi:10.5281/zenodo.25426773</a></span></div>
+        <div class="meta-row"><span class="meta-label">Comparanda</span><span class="meta-value">Owner-attributed Qing imperial porcelains (Qianlong jug and lid, Daoguang vase, three blue-decoration measurements); published LA-ICP-MS data (Giannini et al., 2017)</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <p class="sidebar-nav-title">Contents</p>
+        <ul><li><a href="#abstract">Abstract</a></li><li><a href="#introduction">1. Introduction</a></li><li><a href="#methods">2. Materials and Methods</a></li><li><a href="#white-glaze">3. White-Glaze Comparison</a></li><li><a href="#blue">4. Cobalt-Bearing Blue Decoration</a></li><li><a href="#green">5. The Green Decoration and Matrix Sensitivity</a></li><li><a href="#published">6. Comparison with Published Reference Material</a></li><li><a href="#conclusions">7. Discussion and Conclusions</a></li><li><a href="#data">Data Availability and Declarations</a></li><li><a href="#references">References</a></li><li><a href="#appendix-a">Appendix A. Complete Instrument Readings</a></li><li><a href="#suggested-citation">Suggested citation</a></li></ul>
+      </nav>
+    </aside>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-label">Atlas of Chinese Porcelain Diagnostics</p>
+      <p class="footer-desc">A scientific reference system for the microscopic and analytical authentication of Chinese ceramics. Non-destructive GOM protocol.</p>
+    </div>
+    <div>
+      <p class="footer-label">Navigate</p>
+      <div class="footer-links">
+        <a href="reference-collection.html">Reference Objects</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="book.html">Book</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-label">Project</p>
+      <div class="footer-links">
+        <a href="publications.html">Publications</a>
+        <a href="author-profile.html">About</a>
+      </div>
+    </div>
+  </div>
+  <p class="footer-copy">Atlas of Chinese Porcelain Diagnostics &mdash; ro-qing-094 &mdash; XRF research article</p>
+</footer>
+<script>
+  const sections = document.querySelectorAll('h2[id]');
+  const navLinks = document.querySelectorAll('.sidebar-nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+    });
+  }, { rootMargin: '-56px 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
