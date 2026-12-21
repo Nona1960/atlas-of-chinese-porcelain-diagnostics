@@ -90,6 +90,21 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:1rem 0 1.2rem}
 .bibliography{margin-bottom:2.5rem}
 .bibliography h2{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:.8rem;color:var(--ink)}
 .bib-item{font-size:.82rem;color:var(--muted);margin-bottom:.5rem;padding-left:1.4rem;text-indent:-1.4rem;line-height:1.6}
+.xrf-table-wrap{overflow-x:auto;border:1px solid var(--border);margin:1.2rem 0}
+.xrf-table-wrap .sci-table{margin:0}
+.num{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xrf-caption{font-size:.78rem!important;font-style:italic;color:var(--muted)!important;line-height:1.55}
+.section h3.xrf-h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--ink);margin:1.8rem 0 .6rem}
+.section p a{color:var(--muted2);text-decoration:underline;text-underline-offset:3px}
+.xrf-protocol-block{background:var(--parchment);border:1px solid var(--border);padding:1.2rem;margin:1.8rem 0}
+.xrf-protocol-header{font-size:.72rem!important;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)!important;border-bottom:1px solid var(--border2);padding-bottom:.5rem}
+.xrf-protocols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.xrf-protocols img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top left;border:1px solid var(--border2);background:#fff;display:block}
+.xrf-label{display:inline-block;font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--ink);padding:.2rem .5rem}
+.xrf-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.xrf-btn{display:inline-block;font-size:.8rem;font-weight:500;padding:.55rem 1rem;border:1px solid var(--border);background:var(--parchment);color:var(--muted2);text-decoration:none}
+.xrf-btn:hover{border-color:var(--gold);color:var(--ink)}
+.xrf-btn.primary{background:var(--ink);color:var(--stone);border-color:var(--ink)}
 
 .pagination{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;border-top:1px solid var(--border);margin-top:1rem}
 .pagination a{font-size:.82rem;font-weight:500;color:var(--gold);text-decoration:none;letter-spacing:.04em}
@@ -118,6 +133,7 @@ footer{background:var(--parchment2);border-top:1px solid var(--border);padding:2
 .footer-bottom{max-width:1100px;margin:.8rem auto 0;font-size:.72rem;color:var(--muted);border-top:1px solid var(--border2);padding-top:.8rem}
 
 @media(max-width:800px){
+  .xrf-protocols{grid-template-columns:1fr}
   .main-grid{grid-template-columns:1fr}
   .sidebar{position:static}
   .figure-row{grid-template-columns:1fr 1fr}
@@ -162,6 +178,7 @@ footer{background:var(--parchment2);border-top:1px solid var(--border);padding:2
         <span class="tag">Meiping 梅瓶</span>
         <span class="tag">Three-Claw Dragon</span>
         <span class="tag">Dronova GOM Method</span>
+        <span class="tag">pXRF Analysed</span>
       </div>
 
       <!-- HERO -->
@@ -269,6 +286,7 @@ footer{background:var(--parchment2);border-top:1px solid var(--border);padding:2
             <tr><td>Kiln-grit adhesion</td><td>Grit particles adhered at foot-ring edge</td><td>Authentic kiln firing evidence</td><td>✓ Positive</td></tr>
             <tr><td>Craquelure evolution</td><td>Two-generation network, chemically weathered crack edges</td><td>Primary + secondary crazing, natural propagation</td><td>✓ Positive</td></tr>
             <tr><td>Microscopic glaze structure</td><td>Rounded gas bubbles, iron crystalline inclusions, heterogeneous matrix</td><td>Reduction-fired Yuan black glaze signature</td><td>✓ Positive</td></tr>
+            <tr><td>pXRF dark ground vs pale dragon</td><td>Fe 5.096 (A) / 1.355 wt.% (B); P 4,230 / 800 ppm; Mn 691 / 2,350 ppm</td><td>Iron-enriched dark ground; chemically distinct pale motif</td><td>✓ Consistent</td></tr>
           </tbody>
         </table>
 
@@ -282,6 +300,7 @@ footer{background:var(--parchment2);border-top:1px solid var(--border);padding:2
           <li class="diagnostic-item">Authentic foot-ring morphology: wheel-trimmed, unglazed buff stoneware with oxidation halo and kiln-grit adhesion</li>
           <li class="diagnostic-item">GOM: rounded gas bubbles and iron crystalline inclusions confirm reduction-fired black glaze microstructure</li>
           <li class="diagnostic-item">Chemically weathered craze edges at ×100 — indicator of genuine long-term ageing</li>
+          <li class="diagnostic-item">pXRF: Fe 5.096 wt.% in the dark ground (A) vs 1.355 wt.% in the pale dragon (B) (&asymp;&nbsp;3.8&times;); P 4,230 vs 800 ppm (5.3&times;) &mdash; the dark ground is an iron-bearing decorative system and the pale motif is chemically distinct; Mn (2,350 vs 691 ppm) and Zn (468 vs 101 ppm) are higher in B</li>
           <li class="diagnostic-item">No evidence of artificial staining, reglaze, modern restoration or false patination</li>
         </ul>
 
@@ -310,6 +329,82 @@ footer{background:var(--parchment2);border-top:1px solid var(--border);padding:2
         </div>
       </section>
 
+      <!-- XRF -->
+      <section class="section" id="xrf">
+        <h2 class="section-title">X-Ray Fluorescence Analysis (pXRF)</h2>
+        <p>The vessel was examined non-destructively by portable X-ray fluorescence (pXRF) <em>in&nbsp;situ</em>, with 50&nbsp;s of acquisition per measurement. Two surface areas were measured separately: <strong>A</strong> — the black glaze ground (Sample ID&nbsp;5, project <em>chern</em>) and <strong>B</strong> — the pale dragon (daily measurement ID&nbsp;13, 15&nbsp;December&nbsp;2026, 17:18:03; analyser serial no.&nbsp;940487, Geochem&nbsp;3-Beam&nbsp;Extra mode). The aiming images of the instrument show that both footprints are of mixed colour, so A and B are working labels for the dark-dominant and pale-dominant spots. In A, Fe is 3.76 times, P 5.29 times, Ca 1.72 times and Ti 3.92 times the values in B; in B, Mn and Zn are 3.40 and 4.63 times the values in A. The complete evaluation, with its comparison with published studies of Cizhou, Jian and Jizhou wares, is set out in the research article by Professor Nona Dronova (<a href="ro-yuan-017-xrf-study.html">full text</a>).</p>
+
+        <div class="xrf-table-wrap">
+          <table class="sci-table">
+            <thead><tr><th>Element</th><th class="num">A — black glaze ground</th><th class="num">B — pale dragon</th></tr></thead>
+            <tbody>
+              <tr><td>Si, wt.%</td><td class="num">28.29 ± 0.26</td><td class="num">38.52 ± 0.29</td></tr>
+              <tr><td>Al, wt.%</td><td class="num">6.70 ± 0.19</td><td class="num">7.47 ± 0.18</td></tr>
+              <tr><td><strong>Fe, wt.%</strong></td><td class="num"><strong>5.096</strong> ± 0.056</td><td class="num">1.355 ± 0.018</td></tr>
+              <tr><td>Ca, wt.%</td><td class="num"><strong>5.087</strong> ± 0.057</td><td class="num">2.958 ± 0.035</td></tr>
+              <tr><td>K, wt.%</td><td class="num">2.061 ± 0.031</td><td class="num">2.694 ± 0.036</td></tr>
+              <tr><td>Mg, wt.%</td><td class="num">1.89 ± 0.51</td><td class="num">1.60 ± 0.45</td></tr>
+              <tr><td>P, ppm</td><td class="num"><strong>4,230</strong> ± 210</td><td class="num">800 ± 130</td></tr>
+              <tr><td>Ti, ppm</td><td class="num">2,820 ± 250</td><td class="num">720 ± 270</td></tr>
+              <tr><td>Mn, ppm</td><td class="num">691 ± 43</td><td class="num"><strong>2,350</strong> ± 71</td></tr>
+              <tr><td>Co, ppm</td><td class="num">ND (&lt;110)</td><td class="num">142 ± 38</td></tr>
+              <tr><td>Cr, ppm</td><td class="num">49 ± 33</td><td class="num">225 ± 42</td></tr>
+              <tr><td>Zn, ppm</td><td class="num">101 ± 8</td><td class="num"><strong>468</strong> ± 13</td></tr>
+              <tr><td>Pb, ppm</td><td class="num">48 ± 4</td><td class="num">58 ± 4</td></tr>
+              <tr><td>Rb, ppm</td><td class="num">176 ± 4</td><td class="num">204 ± 4</td></tr>
+              <tr><td>Sr, ppm</td><td class="num">81 ± 3</td><td class="num">47 ± 2</td></tr>
+              <tr><td>Zr, ppm</td><td class="num">155 ± 4</td><td class="num">215 ± 4</td></tr>
+              <tr><td>LE, wt.%</td><td class="num">49.97 ± 0.36</td><td class="num">44.78 ± 0.32</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="xrf-caption">Selected reported elemental concentrations with the instrument&rsquo;s stated &plusmn;3&sigma; uncertainty (Table&nbsp;1 of the research article), transcribed exactly from the two original pXRF protocols. Values are elemental, not oxide concentrations; one percent equals 10,000&nbsp;ppm. A and B are mixed-colour measurement footprints, and the relative enrichments describe these two footprints only — they are not statistically established population differences. ND = non-detection at the instrument-reported upper limit shown in parentheses, not zero. LE is a device-reported light-element field, retained as reported. Cobalt in A is not detected at 110&nbsp;ppm, and the B estimate of 142&nbsp;&plusmn;&nbsp;38&nbsp;ppm lies close to this threshold; because both footprints contain iron and the spectral lines can interfere, a cobalt assignment requires independent confirmation. No sodium concentration is reported.</p>
+
+        <h3 class="xrf-h3">What the analysis shows</h3>
+
+        <div class="note">
+          <strong>1. The black ground is iron-rich.</strong> The dark-dominant footprint A contains 5.096&nbsp;wt.% iron against 1.355&nbsp;wt.% in the pale-dominant footprint B — about <strong>3.76 times</strong> more. An illustrative conversion of the A iron value to Fe&#8322;O&#8323; equivalent gives 7.29&nbsp;wt.% (5.096&nbsp;&times;&nbsp;1.4297), within the general magnitude reported for some historical iron glazes; this is not a measured Fe&#8322;O&#8323; phase or oxidation state. The measured lead (48 and 58&nbsp;ppm) does not suggest a lead-dominated glaze. In Song-period Guangyuan material (Wu et al., 2024) the mean Fe&#8322;O&#8323; for black glazed ware was 4.84&nbsp;wt.%, whereas glossy brown glazed ware averaged 7.67&nbsp;wt.% — colour depends on more than total iron, and no temperature, atmosphere or crystalline iron phase can be inferred from these data.
+        </div>
+
+        <div class="note">
+          <strong>2. Calcium, phosphorus and a possible ash component.</strong> Ca, P and Mg in the dark-dominant spot are compatible with the use of mineral and/or plant-ash fluxes: A holds 5.087&nbsp;wt.% Ca against 2.958&nbsp;wt.% in B (1.72 times) and 4,230&nbsp;ppm P against 800&nbsp;ppm (5.29 times); the A phosphorus value corresponds conditionally to about 0.97&nbsp;wt.% P&#8322;O&#8325;. Historical Jian glaze recipes have been interpreted as containing local clay, limestone and wood ash (Dejoie et al., 2014), while studies of Jizhou bowls document distinct calcium-alkali ground and cover compositions (Xu et al., 2018). Neither phosphorus nor Ca is diagnostic of ash, and the two mixed footprints cannot uniquely reconstruct a recipe. Calcium is higher in A than in B, whereas Xu et al. found higher CaO in the pale cover layer of their Jizhou bowls — a difference that weakens a specific identification with that two-layer mechanism. Calcium-related spectral interference can also inflate an apparent P response in pXRF (Hunt &amp; Speakman, 2015), so the reported P contrast needs validation.
+        </div>
+
+        <div class="note">
+          <strong>3. The pale dragon is a chemically distinct, lighter silicate material.</strong> Higher apparent Si (38.52 against 28.29&nbsp;wt.%) and lower Fe in B are compatible with a lighter silicate material exposed or applied as decoration — potentially an engobe (slip), a light glaze or reserved body under a clear coating. B is also relatively enriched in manganese (2,350 against 691&nbsp;ppm, 3.40 times) and zinc (468 against 101&nbsp;ppm, 4.63 times). The pale dragon with fine dark detailing invites comparison with Cizhou-type sgraffito: museum objects in Osaka (12th century) and Durham (Northern Song) show dark glaze removed to expose or receive lighter material on meiping vessels, and Chen et al. document iron-rich decorative layers and multiple techniques across successive dynasties. The Cleveland Yuan-period Cizhou dragon jar offers an iconographic comparison, although its colour arrangement differs. The present object cannot be assigned to these kilns solely on visual or compositional similarity.
+        </div>
+
+        <div class="note">
+          <strong>4. An iron-bearing colour system, not a cobalt-blue glaze.</strong> A distinct Yuan Jingdezhen tradition used a cobalt-blue ground with white dragon relief, and a museum dish of this group has a three-clawed dragon (Palace Museum, Beijing). Here, however, A shows no detected cobalt at the stated limit while Fe is abundant, so the dark surface is more consistent with an iron-bearing colour system than with a demonstrably cobalt-blue glaze. Neither the three-clawed motif nor the meiping silhouette is sufficient to date the object: Cizhou-type decoration is a useful comparative hypothesis, not a proven origin, and the Yuan attribution remains unverified.
+        </div>
+
+        <div class="note">
+          <strong>5. Limits of the measurement.</strong> Surface geometry, layer thickness, mixed footprints, substrate signal, absorption and calibration can materially affect reported concentrations — a direct stoichiometric conversion of the six principal B elements (Si, Al, K, Ca, Mg, Fe) to oxides alone gives approximately 108.5&nbsp;wt.%, before other oxides are added. The results are therefore semi-quantitative and should be treated as an initial documented screening rather than an authentication certificate. Proposed next steps: multiple independent readings wholly inside the black ground, the pale motif and the brown outlines with documented spot size and reference standards; analysis of unglazed ceramic at the foot; optical microscopy or micro-XRF mapping of the layer boundaries; Raman spectroscopy for crystalline phases.
+        </div>
+
+        <div class="xrf-protocol-block">
+          <p class="xrf-protocol-header">Original pXRF Protocols — measurement A (Sample ID 5) and measurement B (daily ID 13, 15 December 2026)</p>
+          <div class="xrf-protocols">
+            <div>
+              <span class="xrf-label">A — black glaze ground &middot; Sample ID 5</span>
+              <a href="images/ro-yuan-017-xrf-dark-ground.jpg" target="_blank" rel="noopener"><img src="images/ro-yuan-017-xrf-dark-ground.jpg" alt="pXRF protocol, measurement A, Sample ID 5 (project chern), in situ, 50 s — black glaze ground of the black-glazed meiping ro-yuan-017: element table with ±3σ, spectrum and aiming image." loading="lazy" /></a>
+              <p class="xrf-caption"><strong>Fig. 6.</strong> Measurement&nbsp;A — black glaze ground (Sample ID&nbsp;5, project <em>chern</em>, in&nbsp;situ, 50&nbsp;s). Click to open full size.</p>
+            </div>
+            <div>
+              <span class="xrf-label">B — pale dragon &middot; ID 13</span>
+              <a href="images/ro-yuan-017-xrf-pale-dragon.jpg" target="_blank" rel="noopener"><img src="images/ro-yuan-017-xrf-pale-dragon.jpg" alt="pXRF protocol, measurement B, daily ID 13, serial no. 940487, 15 December 2026 17:18:03, Geochem 3-Beam Extra, 50 s — pale dragon motif of the black-glazed meiping ro-yuan-017: element table with ±3σ, spectrum and aiming image." loading="lazy" /></a>
+              <p class="xrf-caption"><strong>Fig. 7.</strong> Measurement&nbsp;B — pale dragon motif (daily measurement ID&nbsp;13, 15&nbsp;December&nbsp;2026, 17:18:03, 50&nbsp;s). Click to open full size.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="xrf-actions">
+          <a class="xrf-btn primary" href="ro-yuan-017-xrf-study.html">Read the full research article &rarr;</a>
+          <a class="xrf-btn" href="https://doi.org/10.5281/zenodo.25396531" target="_blank" rel="noopener">Zenodo record &middot; doi:10.5281/zenodo.25396531</a>
+          <a class="xrf-btn" href="ro-yuan-017-xrf-protocols.pdf" target="_blank" rel="noopener">Download both XRF protocols (PDF)</a>
+        </div>
+      </section>
+
       <!-- CROSS-REFERENCES -->
       <section class="section" id="cross-references">
         <h2 class="section-title">Cross-References</h2>
@@ -333,6 +428,7 @@ footer{background:var(--parchment2);border-top:1px solid var(--border);padding:2
       <!-- BIBLIOGRAPHY -->
       <div class="bibliography">
         <h2>Bibliography</h2>
+        <p class="bib-item">Dronova, N. (2026). <em>Non-destructive XRF analysis of a black-glazed meiping-type vase with a three-clawed dragon.</em> Research preprint. Zenodo, published 18 December 2026, v1. <a href="https://doi.org/10.5281/zenodo.25396531" target="_blank" rel="noopener">doi:10.5281/zenodo.25396531</a>. <a href="ro-yuan-017-xrf-study.html" style="color:var(--muted2)">Full text on this site</a>.</p>
         <p class="bib-item">Dronova, N. (2025). <em>GOM Diagnostics of Yuan Dynasty Black-Glazed Stonewares: Jizhou Kiln Corpus.</em> Global Archive of Antique Chinese Porcelain Authentication, Working Paper 17.</p>
         <p class="bib-item">Kerr, R. &amp; Wood, N. (2004). <em>Science and Civilisation in China, Vol. 5, Part 12: Ceramic Technology.</em> Cambridge University Press.</p>
         <p class="bib-item">Mino, Y. &amp; Tsiang, K. (1986). <em>Freedom of Clay and Brush through Seven Centuries in Northern China.</em> Indianapolis Museum of Art.</p>
@@ -361,7 +457,9 @@ footer{background:var(--parchment2);border-top:1px solid var(--border);padding:2
         <div class="meta-row"><span class="meta-label">Glaze</span><span class="meta-value">Iron-rich black reduction</span></div>
         <div class="meta-row"><span class="meta-label">Decoration</span><span class="meta-value">Reserve-incised dragon</span></div>
         <div class="meta-row"><span class="meta-label">Iconography</span><span class="meta-value">Three-claw dragon, clouds</span></div>
-        <div class="meta-row"><span class="meta-label">Method</span><span class="meta-value">Dronova GOM Method</span></div>
+        <div class="meta-row"><span class="meta-label">Method</span><span class="meta-value">Dronova GOM Method &middot; <a href="#xrf" style="color:var(--muted2)">pXRF</a></span></div>
+<div class="meta-row"><span class="meta-label">pXRF</span><span class="meta-value">Sample ID 5 (A) &middot; daily ID 13 (B), 15 Dec 2026</span></div>
+<div class="meta-row"><span class="meta-label">XRF article</span><span class="meta-value"><a href="ro-yuan-017-xrf-study.html" style="color:var(--muted2)">Full text</a> &middot; <a style="color:var(--muted2)" href="https://doi.org/10.5281/zenodo.25396531" target="_blank" rel="noopener">doi:10.5281/zenodo.25396531</a></span></div>
         <div class="meta-row"><span class="meta-label">Author</span><span class="meta-value">Prof. N. Dronova, D.Tech.Sci.</span></div>
       </div>
 
@@ -371,6 +469,7 @@ footer{background:var(--parchment2);border-top:1px solid var(--border);padding:2
           <li data-section="description"><a href="#description">Object Description</a></li>
           <li data-section="microscopy"><a href="#microscopy">Microscopic Analysis</a></li>
           <li data-section="interpretation"><a href="#interpretation">Diagnostic Interpretation</a></li>
+          <li data-section="xrf"><a href="#xrf">XRF Analysis</a></li>
           <li data-section="cross-references"><a href="#cross-references">Cross-References</a></li>
         </ul>
       </nav>
@@ -401,7 +500,7 @@ footer{background:var(--parchment2);border-top:1px solid var(--border);padding:2
 </footer>
 
 <script>
-const sections = ['description','microscopy','interpretation','cross-references'];
+const sections = ['description','microscopy','interpretation','xrf','cross-references'];
 const navItems = document.querySelectorAll('#sidebar-nav li[data-section]');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
