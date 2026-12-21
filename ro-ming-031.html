@@ -187,6 +187,25 @@
     .sidebar-nav{ display:none; }
     .footer-grid{ grid-template-columns:1fr; }
   }
+  .xrf-wrap{ overflow-x:auto; margin:1.25rem 0 .5rem; }
+  .xrf-wrap .sci-table{ margin:0; }
+  .sci-table .num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .sci-table tr.art td{ color:var(--muted); }
+  .xrf-caption{ font-size:.78rem !important; color:var(--muted) !important; font-style:italic; line-height:1.55; }
+  .xrf-protocols{ display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin:1.5rem 0; }
+  .xrf-protocols img{ width:100%; aspect-ratio:1/1; object-fit:cover; object-position:top left; border:1px solid var(--border2); background:#fff; }
+  .xrf-actions{ display:flex; flex-wrap:wrap; gap:.5rem; margin:1.25rem 0; }
+  .xrf-btn{ display:inline-block; font-size:.82rem; font-weight:500; padding:.55rem 1rem; border:1px solid var(--border); background:var(--parchment); color:var(--muted2); }
+  .xrf-btn:hover{ border-color:var(--gold); color:var(--ink); text-decoration:none; }
+  .xrf-btn.primary{ background:var(--ink); color:var(--stone); border-color:var(--ink); }
+  .bibliography ol{ padding-left:1.2rem; }
+  .bibliography li{ margin-bottom:.6rem; }
+  @media (max-width:800px){ .xrf-protocols{ grid-template-columns:1fr; } }
+  /* sidebar: the Object Data box is far taller than the 480px the template reserves for it, so the sticky nav
+     overlapped its lower rows (already so on the published page); the box now scrolls with the page and the
+     nav sticks alone */
+  .sidebar-meta{ position:static; }
+  .sidebar-nav{ top:calc(56px + 2rem); }
 </style>
 </head>
 <body>
@@ -220,6 +239,7 @@
       <span class="tag">Ritual Ewer</span>
       <span class="tag">High-Lead Glaze</span>
       <span class="tag">GOM Authentication</span>
+      <span class="tag">pXRF Analysed</span>
     </div>
 
     <div class="hero-figure">
@@ -272,7 +292,7 @@
         </div>
       </div>
 
-      <div class="note">Optical microscopy documents morphology and colorimetric behavior rather than direct elemental composition. pXRF, Raman microspectroscopy, and UV examination are recommended to complete a full scientific dossier for this piece.</div>
+      <div class="note">Optical microscopy documents morphology and colorimetric behavior rather than direct elemental composition. The elemental composition of the glaze and of the body has since been examined by pXRF (see <a href="#xrf">X-Ray Fluorescence Analysis</a> below); Raman microspectroscopy and UV examination are recommended to complete a full scientific dossier for this piece.</div>
     </section>
 
     <section id="interpretation">
@@ -286,6 +306,8 @@
         <li class="diagnostic-item">A distinct reaction layer at the glaze/body boundary.</li>
         <li class="diagnostic-item">Dense, vitrified Jingdezhen porcelain body.</li>
         <li class="diagnostic-item">Ribbed form, S-shaped handle, spout, and carved decoration consistent with Hongzhi court typology.</li>
+        <li class="diagnostic-item">High-lead yellow glaze confirmed by pXRF: Pb 52.38 wt% against 0.73 wt% on the base; iron the only colouring oxide present (Fe 2,010 ppm).</li>
+        <li class="diagnostic-item">Ming iron-based yellow system: antimony, zirconium, vanadium, titanium and cobalt not detected; the apparent arsenic, sulphur and cadmium readings are spectral artefacts of the lead matrix.</li>
       </ul>
       <p>Together these features form a coherent system supporting attribution of the piece to the imperial production of Jingdezhen during the Hongzhi period.</p>
 
@@ -300,8 +322,107 @@
           <tr><td>Crack iridescence</td><td>Age-related, from alkaline leaching haloes</td><td class="confirmed">Confirmed — localized iridescent sheen observed</td></tr>
           <tr><td>Glaze/body interface</td><td>Ochre-brown reaction layer, 20–80 µm</td><td class="confirmed">Confirmed — reaction layer present</td></tr>
           <tr><td>Porcelain body</td><td>Dense, vitrified, rounded residual quartz</td><td class="confirmed">Confirmed — high vitrification observed</td></tr>
+          <tr><td>Glaze chemistry (pXRF)</td><td>High-lead PbO–SiO₂ glaze; PbO 46–52 wt% in Palace Museum analyses of Ming yellow glazes</td><td class="confirmed">Confirmed — Pb 52.38 wt% (PbO ≈ 56 wt%), Si 13.52 wt% against 0.73 and 19.71 wt% on the base</td></tr>
+          <tr><td>Yellow colorant (pXRF)</td><td>Iron oxide; no antimony, tin, zircon or cadmium pigments</td><td class="confirmed">Confirmed — Fe 2,010 ppm; Sb &lt;7, Zr &lt;2, V &lt;39, Co &lt;12 ppm; Cd = lead artefact</td></tr>
         </tbody>
       </table>
+    </section>
+
+    <section id="xrf">
+      <h2>X-Ray Fluorescence Analysis (pXRF, 2026)</h2>
+      <p>The ewer was analysed non-destructively by portable X-ray fluorescence (Olympus analyser, Geochem 3-Beam Extra mode, 50 s per measurement, <i>in situ</i>). In the measurement series the yellow glaze is <b>Sample ID 7</b> (<i>kuwshin zhelt</i>); a second spot was measured on the white base beside the edge of the yellow glaze, where the signal is dominated by the porcelain body. Only the evidence relevant to the attribution is given here; the complete study, including the treatment of the high-lead matrix, is set out in the research article by Professor Nona Dronova (<a href="ro-ming-031-xrf-study.html">full text</a>).</p>
+
+      <div class="xrf-wrap">
+      <table class="sci-table">
+        <thead><tr><th>Element</th><th class="num">Yellow glaze (ID 7)</th><th class="num">White base (body)</th><th>Assessment</th></tr></thead>
+        <tbody>
+          <tr><td>Pb</td><td class="num">52.38% ± 0.16</td><td class="num">0.7297% ± 0.0065</td><td>Genuine — high-lead glaze</td></tr>
+          <tr><td>Si</td><td class="num">13.52% ± 0.14</td><td class="num">19.71% ± 0.16</td><td>Genuine (absolute values inaccurate in the glaze)</td></tr>
+          <tr><td>Al</td><td class="num">3,800 ± 1,200</td><td class="num">5.79% ± 0.18</td><td>Genuine; strongly underestimated in the glaze</td></tr>
+          <tr><td>Fe</td><td class="num">2,010 ± 130</td><td class="num">9,790 ± 120</td><td>Genuine — yellow colourant, probably underestimated</td></tr>
+          <tr><td>K</td><td class="num">4,500 ± 380</td><td class="num">1.697% ± 0.025</td><td>Genuine, probably underestimated</td></tr>
+          <tr><td>Ca</td><td class="num">ND (&lt;540)</td><td class="num">4,840 ± 130</td><td>Not detected in the glaze</td></tr>
+          <tr><td>Ti</td><td class="num">ND (&lt;590)</td><td class="num">660 ± 230</td><td>Low</td></tr>
+          <tr><td>Mn</td><td class="num">170 ± 120</td><td class="num">1,385 ± 54</td><td>At detection limit in the glaze</td></tr>
+          <tr><td>P</td><td class="num">770 ± 160</td><td class="num">930 ± 120</td><td>Genuine</td></tr>
+          <tr><td>Sb</td><td class="num">ND (&lt;7)</td><td class="num">30 ± 26</td><td>Not detected — no antimony pigment</td></tr>
+          <tr><td>Zr</td><td class="num">ND (&lt;2)</td><td class="num">46 ± 3</td><td>Not detected — no zircon pigment</td></tr>
+          <tr><td>V</td><td class="num">ND (&lt;39)</td><td class="num">ND (&lt;81)</td><td>Not detected</td></tr>
+          <tr><td>Co</td><td class="num">ND (&lt;12)</td><td class="num">ND (&lt;46)</td><td>Not detected</td></tr>
+          <tr><td>Cr</td><td class="num">1,680 ± 150</td><td class="num">163 ± 35</td><td><b>Unresolved</b></td></tr>
+          <tr class="art"><td>As</td><td class="num">3.613% ± 0.052</td><td class="num">1,970 ± 37</td><td>Artefact / unverified — As Kα (10.54 keV) on Pb Lα (10.55 keV)</td></tr>
+          <tr class="art"><td>S</td><td class="num">27.30% ± 0.11</td><td class="num">7.989% ± 0.072</td><td>Not interpretable — S Kα (2.307 keV) on Pb Mα (2.342) and Mo Lα (2.293)</td></tr>
+          <tr class="art"><td>Cd</td><td class="num">1,300 ± 180</td><td class="num">ND (&lt;19)</td><td>Artefact (Pb pile-up)</td></tr>
+          <tr class="art"><td>Sn</td><td class="num">790 ± 200</td><td class="num">18 ± 18</td><td>Artefact (Pb pile-up)</td></tr>
+          <tr class="art"><td>Zn</td><td class="num">3,935 ± 86</td><td class="num">169 ± 10</td><td>Probably artefactual in the glaze</td></tr>
+          <tr class="art"><td>Se</td><td class="num">333 ± 54</td><td class="num">7 ± 3</td><td>Probably artefactual</td></tr>
+          <tr class="art"><td>Nb / Mo / Hf / W</td><td class="num">1,366 / 299 / 3,160 / 5,050</td><td class="num">33 / ND (&lt;5) / 235 / 293</td><td>Artefacts</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="xrf-caption">Instrument readings in ppm unless stated (±3σ), transcribed from the two original protocols; grey rows are spectral artefacts of the high-lead matrix or values that need separate spectral verification. PbO equivalent of the glaze ≈ 56.4 wt% (52.38 × 1.0772); as-reported Fe₂O₃ ≈ 0.29 wt%. The Geochem mode assumes a light silicate matrix and was not calibrated against high-lead standards, so the glaze values are semi-quantitative.</p>
+
+      <h3>What the analysis shows</h3>
+      <div class="note"><b>A high-lead, iron-coloured yellow glaze over a porcelain body.</b> The yellow glaze contains 52.38 wt% lead (PbO equivalent ≈ 56.4 wt%) against 0.73 wt% on the base — 71.8 times more. Silicon is 13.52 wt%, aluminium 0.38 wt%, potassium 0.45 wt%, and iron at 2,010 ppm is the only colouring oxide present in quantity. The base reading (Si 19.71, Al 5.79, K 1.70, Fe 0.98 wt%; Ca 4,840, Ti 660 ppm) has the aluminosilicate composition of the porcelain body. This is the two-stage technology of Ming imperial yellow porcelain — a high-fired body, then a low-temperature lead-silicate yellow glaze fired at approximately 850–900 °C according to the Palace Museum — and it confirms the production sequence deduced from microscopy.</div>
+
+      <div class="note"><b>Agreement with published Palace Museum analyses of Hongzhi yellow glazes.</b> Hou et al. (2022) examined 54 yellow-glazed specimens of twelve Ming and Qing reigns; the Hongzhi examples carry a yellow layer about 90 µm thick over a transparent glaze 200–300 µm thick. Within the same five-oxide system the glaze of the ewer (mass-balance model, normalised) gives PbO 56.4, SiO₂ 41.4, Al₂O₃ 1.0, Fe₂O₃ 0.4 and K₂O 0.8 wt%, against PbO 47.3, SiO₂ 43.9, Al₂O₃ 6.0, Fe₂O₃ 1.8 and K₂O 0.9 wt% for the Palace Museum's Hongzhi group: the same PbO–SiO₂–Al₂O₃–Fe₂O₃ family, with measurable differences in alumina, iron and the PbO/SiO₂ ratio (1.36 against 1.08) that reflect both raw-material variation and the lead-matrix effect on the pXRF signal. The Hongzhi yellow-green vase <a href="ro-ming-030.html">RO-MING-030</a> from the same collection gives a closely related profile (Pb 52.03 wt%, Si 13.39 wt%, Fe 1,730 ppm) and a near-identical model coefficient (1.4527 against 1.4301).</div>
+
+      <div class="note"><b>Iron is the yellow colourant; no later pigments.</b> Lead absorbs the Fe Kα radiation (6.40 keV) about 5.7 times more strongly than silica does, so the reported iron is a lower limit. The article's two independent models give 2,874 ppm (0.41 wt% Fe₂O₃, mass balance) and 8,055 ppm (1.15 wt% Fe₂O₃, attenuation), the latter approaching the Palace Museum values for Hongzhi (1.80) and Chenghua (1.36) yellow glazes. Antimony is not detected (&lt; 7 ppm) and zirconium, vanadium, titanium and cobalt are likewise absent: the yellow is the Ming iron-based system, not a later antimony-tin, zircon or industrial pigment.</div>
+
+      <div class="note"><b>Arsenic, sulphur and cadmium are lead artefacts.</b> As Kα (10.54 keV) coincides with Pb Lα (10.55 keV), S Kα (2.307 keV) with Pb Mα (2.342 keV) and Mo Lα (2.293 keV), and Cd Kα (23.17 keV) with the Pb Lα + Lβ sum peak. The reported “As 3.61 %”, “S 27.3 %” and “Cd 1,300 ppm” are therefore not evidence of the chemical presence of these elements: the three ~50 % lead yellow glazes of this collection give the same As/Pb ratio (0.066–0.069) and nearly the same “cadmium” (1,300–1,450 ppm). Read uncritically, a cadmium value of this size would wrongly suggest a modern cadmium yellow.</div>
+
+      <h3>Markers of later yellow pigments</h3>
+      <div class="xrf-wrap">
+      <table class="sci-table">
+        <thead><tr><th>Colourant type</th><th>Period of use</th><th>Marker</th><th class="num">Result in the yellow glaze</th><th>Conclusion</th></tr></thead>
+        <tbody>
+          <tr><td>Antimony-tin yellow</td><td>Early Republican</td><td>Sb</td><td class="num">ND (&lt;7)</td><td class="confirmed">Excluded</td></tr>
+          <tr><td>Lead-antimonate (Naples) yellow</td><td>From late Kangxi</td><td>Sb</td><td class="num">ND (&lt;7)</td><td class="confirmed">Excluded</td></tr>
+          <tr><td>Praseodymium-zircon yellow</td><td>20th century</td><td>Zr</td><td class="num">ND (&lt;2)</td><td class="confirmed">Excluded</td></tr>
+          <tr><td>Vanadium-zircon yellow / turquoise</td><td>20th century</td><td>V, Zr</td><td class="num">ND (&lt;39; &lt;2)</td><td class="confirmed">Excluded</td></tr>
+          <tr><td>Rutile yellows (Ti–Sb–Ni/Cr)</td><td>20th century</td><td>Ti, Sb, Ni</td><td class="num">ND (&lt;590; &lt;7; &lt;7)</td><td class="confirmed">Excluded</td></tr>
+          <tr><td>Cadmium yellow</td><td>From 19th century</td><td>Cd</td><td class="num">Pile-up artefact</td><td>Not confirmed</td></tr>
+          <tr><td>Cobalt / chromium-cobalt pigments</td><td>—</td><td>Co</td><td class="num">ND (&lt;12)</td><td class="confirmed">Excluded</td></tr>
+          <tr><td>Chromium yellow / green</td><td>From 19th century</td><td>Cr</td><td class="num">1,680 ± 150 ppm</td><td><b>Unresolved</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Comparison with Palace Museum reference data</h3>
+      <div class="xrf-wrap">
+      <table class="sci-table">
+        <thead><tr><th>Oxide, wt%</th><th class="num">This ewer (model)¹</th><th class="num">Hongzhi, Palace Museum²</th><th class="num">Chenghua, Palace Museum²</th></tr></thead>
+        <tbody>
+          <tr><td>PbO</td><td class="num">56.42</td><td class="num">47.33</td><td class="num">52.43</td></tr>
+          <tr><td>SiO₂</td><td class="num">41.36</td><td class="num">43.94</td><td class="num">42.10</td></tr>
+          <tr><td>Al₂O₃</td><td class="num">1.03</td><td class="num">6.03</td><td class="num">3.71</td></tr>
+          <tr><td>Fe₂O₃</td><td class="num">0.41</td><td class="num">1.80</td><td class="num">1.36</td></tr>
+          <tr><td>K₂O</td><td class="num">0.78</td><td class="num">0.90</td><td class="num">0.41</td></tr>
+          <tr><td>PbO/SiO₂</td><td class="num">1.364</td><td class="num">1.077</td><td class="num">1.245</td></tr>
+          <tr><td>Fe₂O₃ (alternative attenuation)</td><td class="num">1.15</td><td class="num">1.80</td><td class="num">1.36</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="xrf-caption">¹ As-reported pXRF values converted stoichiometrically to oxides (PbO 56.42, SiO₂ 28.92, Al₂O₃ 0.72, Fe₂O₃ 0.29, K₂O 0.54 wt%; total 86.90) and closed to 100 % by the article's conditional mass-balance model, which scales the four non-lead oxides by k = 1.4301. ² Hou et al. (2022), normalised to the same five oxides. The alternative iron value is a separate scenario, not an additional component of the balance.</p>
+
+      <div class="note"><b>Conclusion and limits.</b> After exclusion of the high-lead spectral artefacts, the chemical profile of the ewer contains no markers of later technology and places its yellow coating within the historical lead-silicate family of Ming imperial yellow porcelain. The fundamental-parameters correction of the Geochem mode was designed for light silicate matrices, so all glaze values are semi-quantitative, and the mathematical corrections of the article are scenarios rather than measured corrections. Together with the reign mark, the morphology and the microscopic diagnostics above, the pXRF evidence supports the attribution of the ewer to the imperial production of Jingdezhen in the Hongzhi period.</div>
+
+      <div class="xrf-protocols">
+        <div class="figure">
+          <a href="images/ro-ming-031-xrf-yellow-glaze.jpg" target="_blank" rel="noopener"><img src="images/ro-ming-031-xrf-yellow-glaze.jpg" alt="pXRF protocol, Sample ID 7 (kuwshin zhelt), in situ, 50 s — yellow glaze of the Hongzhi-marked ewer RO-MING-031: element table with ±3σ, spectrum and aiming image" loading="lazy" /></a>
+          <p class="figure-caption"><b>Fig. 4.</b> pXRF protocol, Sample ID 7 — yellow glaze, 50 s. The spectrum is dominated by the Pb L lines. Click to open full size.</p>
+        </div>
+        <div class="figure">
+          <a href="images/ro-ming-031-xrf-base.jpg" target="_blank" rel="noopener"><img src="images/ro-ming-031-xrf-base.jpg" alt="pXRF protocol, second surface area — white base beside the yellow glaze edge of the Hongzhi-marked ewer RO-MING-031, 50 s: element table with ±3σ, spectrum and aiming image" loading="lazy" /></a>
+          <p class="figure-caption"><b>Fig. 5.</b> pXRF protocol, second surface area — white base (body signal), 50 s. Click to open full size.</p>
+        </div>
+      </div>
+
+      <div class="xrf-actions">
+        <a class="xrf-btn primary" href="ro-ming-031-xrf-study.html">Read the full research article →</a>
+        <a class="xrf-btn" href="https://doi.org/10.5281/zenodo.25423208" target="_blank" rel="noopener">Zenodo record &middot; doi:10.5281/zenodo.25423208</a>
+        <a class="xrf-btn" href="ro-ming-031-xrf-protocols.pdf" target="_blank" rel="noopener">Download both XRF protocols (PDF)</a>
+      </div>
     </section>
 
     <section id="cross-references">
@@ -330,9 +451,17 @@
     </section>
 
     <section id="bibliography">
-      <h2>Conclusion</h2>
+      <h2>Conclusion &amp; Bibliography</h2>
       <p>The ewer represents a rare example of Ming imperial porcelain bearing a yellow sacrificial glaze. Gemological optical microscopy reveals a complex of markers of authentic historical technology: phase separation of the lead glaze, natural age-related craquelure, iridescence at crack margins, alkaline leaching, a reaction zone at the glaze/body boundary, and a highly vitrified porcelain body.</p>
-      <p><b>Summary attribution:</b> China, Jingdezhen, Hongzhi period, 1488–1505. Imperial porcelain ewer with ribbed body, spout, S-shaped handle, and yellow sacrificial glaze PbO–SiO₂–Fe₂O₃. Authenticity is supported by the convergence of optical-microscopic, technological, morphological, and age-related evidence; pXRF, Raman, and UV examination are recommended for a complete scientific dossier.</p>
+      <p><b>Summary attribution:</b> China, Jingdezhen, Hongzhi period, 1488–1505. Imperial porcelain ewer with ribbed body, spout, S-shaped handle, and yellow sacrificial glaze PbO–SiO₂–Fe₂O₃. Authenticity is supported by the convergence of optical-microscopic, technological, morphological, and age-related, and elemental (pXRF) evidence; Raman and UV examination are recommended for a complete scientific dossier.</p>
+        <div class="bibliography">
+        <ol>
+          <li>The Palace Museum, Beijing. 黄釉 — <i>Yellow Glaze</i>. Official museum encyclopaedia. <a href="https://www.dpm.org.cn/lemmas/241977.html" target="_blank" rel="noopener">dpm.org.cn/lemmas/241977.html</a>.</li>
+          <li>Hou, J., Jiang, J., Wu, S., Jiang, X., Li, H., Kang, B., &amp; Ji, L. (2022). Scientific Research on Yellow-Glazed Porcelain of the Ming and Qing Courts (明清宫廷黄釉瓷的科学研究). <i>Journal of Gugong Studies</i>, Vol. 23, pp. 468–480. <a href="https://www.dpm.org.cn/Uploads/File/2023/02/15/u63ec4d04b71b2.pdf" target="_blank" rel="noopener">dpm.org.cn</a>.</li>
+          <li>Wood, N. (2011). <i>Chinese Glazes: Their Origins, Chemistry and Recreation.</i> University of Pennsylvania Press.</li>
+          <li>Dronova, N. (2026). <i>A Yellow-Glazed Porcelain Ewer Bearing the Hongzhi Reign Mark: Archaeometric Investigation of Ming Dynasty Lead-Silicate Glazes and Mathematical Correction of Portable X-Ray Fluorescence Data.</i> Zenodo, published 19 December 2026, v1. <a href="https://doi.org/10.5281/zenodo.25423208" target="_blank" rel="noopener">doi:10.5281/zenodo.25423208</a>. <a href="ro-ming-031-xrf-study.html">Full text on this site</a>.</li>
+        </ol>
+        </div>
     </section>
 
     <div class="pagination">
@@ -352,7 +481,8 @@
       <div class="meta-row"><span class="meta-label">Form</span><span class="meta-value">Ribbed globular body, tall neck, spout, S-handle</span></div>
       <div class="meta-row"><span class="meta-label">Height</span><span class="meta-value">≈ 32–35 cm</span></div>
       <div class="meta-row"><span class="meta-label">Mark</span><span class="meta-value">大明弘治年製, underglaze blue, double circle</span></div>
-      <div class="meta-row"><span class="meta-label">Method</span><span class="meta-value">Gemological Optical Microscopy</span></div>
+      <div class="meta-row"><span class="meta-label">Method</span><span class="meta-value">Gemological Optical Microscopy &middot; <a href="#xrf">pXRF</a></span></div>
+<div class="meta-row"><span class="meta-label">pXRF</span><span class="meta-value">High-Pb yellow glaze (Pb 52.38 wt%); Fe colourant; no Sb, Zr, V, Co &middot; <a href="https://doi.org/10.5281/zenodo.25423208" target="_blank" rel="noopener">doi:10.5281/zenodo.25423208</a></span></div>
       <div class="meta-row"><span class="meta-label">Authenticity</span><span class="meta-value">Confirmed</span></div>
     </div>
     <nav class="sidebar-nav" id="sidebarNav">
@@ -360,8 +490,9 @@
       <a href="#technology" class="nav-link">Glaze Technology</a>
       <a href="#microscopy" class="nav-link">Microscopic Analysis</a>
       <a href="#interpretation" class="nav-link">Diagnostic Interpretation</a>
+      <a href="#xrf" class="nav-link">XRF Analysis</a>
       <a href="#cross-references" class="nav-link">Comparanda</a>
-      <a href="#bibliography" class="nav-link">Conclusion</a>
+      <a href="#bibliography" class="nav-link">Conclusion &amp; Bibliography</a>
     </nav>
   </aside>
 </div>
